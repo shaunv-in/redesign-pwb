@@ -10,17 +10,17 @@ const CELLS = [[1.5 * S, HH], [1.5 * S, -HH], [0, 0], [-1.5 * S, HH], [-1.5 * S,
 
 export const defaults = () => ({
   cam: { p: [3.6, 1.2, 4.9], t: [-0.2, 0.8, 0.1], fov: 30, sx: 0, sy: 0 },
-  hex: [1, 1, 1, 1, 1], strip: 0.45, door: 0, amb: 1, win: 1.6, expo: 1.7,
+  hex: [1, 1, 1, 1, 1], strip: 0.45, door: 0, day: 1, amb: 1, win: 1.6, expo: 1.95,
   dirt: 0, washZ: 4, foam: 0, swirl: 0, polZ: 4, beads: 0, haze: 0,
   colA: [0.034, 0.039, 0.046], colB: [0.034, 0.039, 0.046], finA: [0.0016, 0.42, 0.8, 1], finB: [0.0016, 0.42, 0.8, 1], wrapZ: 9,
   filmZ: 4, film: 0, filmTint: 1, vlt: 0.88, vltFront: 0.88, band: 0, tintZ: 4, cabin: 1, head: 0, tail: 0,
   lamp: [0, 3, 3], lampOn: 0, sign: 0, signRow: 0, carZ: 0, spin: 0, steer: 0, wetFloor: 0.4, steam: 0, rim: [0.30, 0.31, 0.33], carOn: 1,
 });
 
-export async function createScene(canvas, { base = "", mobile = false } = {}) {
+export async function createScene(canvas, { car: carUrl, shadow: shadowUrl, mobile = false, step = () => {} } = {}) {
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance", desynchronized: false });
   if (!gl) return null;
-  const [carBuf, shadowImg] = await Promise.all([loadCar(base + "car.bin"), loadBitmap(base + "shadow.webp")]);
+  const [carBuf, shadowImg] = await Promise.all([loadCar(carUrl).then((r) => (step(1), r)), loadBitmap(shadowUrl)]);
   await MeshoptDecoder.ready;
 
   // ---- programs
@@ -36,10 +36,10 @@ export async function createScene(canvas, { base = "", mobile = false } = {}) {
     return { p, u };
   };
   const raw = { paint: compile(SH.CAR_VS, SH.PAINT_FS), glass: compile(SH.CAR_VS, SH.GLASS_FS), misc: compile(SH.CAR_VS, SH.MISC_FS), room: compile(SH.ROOM_VS, SH.ROOM_FS), part: compile(SH.PART_VS, SH.PART_FS),
-    noise: compile(SH.QUAD_VS, SH.NOISE_FS), line: compile(SH.LINE_VS, SH.LINE_FS), drop: compile(SH.DROP_VS, SH.DROP_FS), stamp: compile(SH.STAMP_VS, SH.STAMP_FS), warp: compile(SH.WARP_VS, SH.WARP_FS) };
+    noise: compile(SH.QUAD_VS, SH.NOISE_FS), line: compile(SH.LINE_VS, SH.LINE_FS), drop: compile(SH.DROP_VS, SH.DROP_FS), stamp: compile(SH.STAMP_VS, SH.STAMP_FS), warp: compile(SH.WARP_VS, SH.WARP_FS), sky: compile(SH.SKY_VS, SH.SKY_FS) };
   const par = gl.getExtension("KHR_parallel_shader_compile");        // let the driver compile off the main thread when it can
   if (par) while (!Object.values(raw).every((p) => gl.getProgramParameter(p, par.COMPLETION_STATUS_KHR))) await new Promise((r) => setTimeout(r, 12));
-  const P = Object.fromEntries(Object.entries(raw).map(([k, p]) => [k, finish(p)]));
+  const P = Object.fromEntries(Object.entries(raw).map(([k, p]) => [k, finish(p)])); step(2);
 
   // ---- textures
   const tex = (w, h, ifmt, fmt, type, data, { mip = false, wrap = gl.REPEAT, aniso = 0 } = {}) => {
@@ -114,7 +114,7 @@ export async function createScene(canvas, { base = "", mobile = false } = {}) {
 
   // ---- room box (five faces are enough, the sixth is behind the visitor)
   const [x0, y0, z0, x1, y1, z1] = [-3.6, 0, -8, 6.2, 4.2, 9], roomVA = gl.createVertexArray(); gl.bindVertexArray(roomVA);
-  { const q = (a, b, c, d) => [...a, ...b, ...c, ...a, ...c, ...d], v = new Float32Array([...q([x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]), ...q([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]), ...q([x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]), ...q([x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]), ...q([x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0]), ...q([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1])]);
+  { const q = (a, b, c, d) => [...a, ...b, ...c, ...a, ...c, ...d], v = new Float32Array([...q([x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]), ...q([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]), ...q([x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]), ...q([x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]), ...q([x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0]), ...q([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]), ...q([-24, 0, z1], [24, 0, z1], [24, 0, 38], [-24, 0, 38])]);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null); }
 
   // ---- particles: a ring buffer of births, everything after that is worked out in the vertex shader
@@ -135,7 +135,7 @@ export async function createScene(canvas, { base = "", mobile = false } = {}) {
     const u = pr.u; gl.useProgram(pr.p); const t = (n, i, tx) => { if (u[n] !== undefined) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tx); gl.uniform1i(u[n], i); } };
     t("uSdfA", 0, sdfA); t("uSdfB", 1, sdfB); t("uNoise", 2, noise); t("uShadow", 3, shadow); t("uSign", 4, sign); t("uMask", 5, mask); t("uFinger", 6, finger); t("uScrA", 7, scr[0]); t("uScrB", 8, scr[1]); t("uScrC", 9, scr[2]); t("uDrops", 10, drops); if (!cheap) t("uMirror", 11, mir.t);
     const f = (n, v) => u[n] !== undefined && gl.uniform1f(u[n], v), v = (n, a) => u[n] !== undefined && gl[`uniform${a.length}fv`](u[n], a);
-    gl.uniformMatrix4fv(u.uVP, false, vp); v("uCam", cheap ? [eye[0], -eye[1], eye[2]] : eye); f("uTime", time % 1000); f("uPix", pixAng); f("uExpo", st.expo); gl.uniform1fv(u.uHex, st.hex); f("uStrip", st.strip); f("uDoor", st.door); f("uCarZ", st.carZ); f("uAmb", st.amb); f("uWin", st.win);
+    if (u.uVP !== undefined) gl.uniformMatrix4fv(u.uVP, false, vp); v("uCam", cheap ? [eye[0], -eye[1], eye[2]] : eye); f("uTime", time % 1000); f("uPix", pixAng); f("uExpo", st.expo); if (u.uHex !== undefined) gl.uniform1fv(u.uHex, st.hex); f("uStrip", st.strip); f("uDoor", st.door); f("uCarZ", st.carZ); f("uAmb", st.amb); f("uWin", st.win); f("uDay", st.day);
     v("uLamp", st.lamp); f("uLampOn", st.lampOn); f("uSignI", st.sign); f("uSignRow", st.signRow); v("uSignP", SP); v("uSignH", SZ2);
     f("uDirt", st.dirt); f("uWashZ", st.washZ); f("uFoam", st.foam); f("uCheap", cheap ? 1 : 0); f("uFlip", cheap ? -1 : 1);
     if (u.uR !== undefined) { gl.uniformMatrix3fv(u.uR, false, I3); gl.uniform3f(u.uT, 0, 0, 0); } return { u, f, v };
@@ -147,7 +147,7 @@ export async function createScene(canvas, { base = "", mobile = false } = {}) {
     if (!st.carOn) return; gl.bindVertexArray(carVA);
     let c = common(P.paint, cheap); const g = c;
     g.f("uSwirl", st.swirl); g.f("uPolZ", st.polZ); g.f("uBeads", st.beads); g.f("uHaze", st.haze); g.f("uFilmZ", st.filmZ); g.f("uFilmOn", st.film); g.f("uFilmTint", st.filmTint); g.f("uWrapZ", st.wrapZ);
-    const nc = Math.min(24, cuts.length); if (g.u.uCuts !== undefined) gl.uniform1i(g.u.uCuts, nc); if (nc) gl.uniform4fv(g.u.uCut, cuts.slice(-24).flatMap((k) => [k.p[0], k.p[1], k.p[2], Math.max(0, 1 - ((time - k.t) / 2.4) ** 2)]));
+    const nc = Math.min(24, cuts.length); if (g.u.uCuts !== undefined) gl.uniform1i(g.u.uCuts, nc); if (nc) gl.uniform4fv(g.u.uCut, cuts.slice(-24).flatMap((k) => [k.p[0], k.p[1], k.p[2], k.brk ? 0 : Math.max(0, 1 - ((time - k.t) / 2.6) ** 2)]));
     g.v("uColA", st.colA); g.v("uColB", st.colB); g.v("uFinA", st.finA); g.v("uFinB", st.finB); draw(R.paint);
     const bl = [0.006, 0.006, 0.007], bf = [0.002, 0.3, 0, 1]; g.v("uColA", bl); g.v("uColB", bl); g.v("uFinA", bf); g.v("uFinB", bf); g.f("uWrapZ", 9); draw(R.gloss);
     c = common(P.misc, cheap); c.f("uCabin", st.cabin * (0.25 + 0.75 * Math.sqrt((st.vlt + st.vltFront) / 2))); c.f("uHead", st.head); c.f("uTail", st.tail); c.v("uTrimC", st.rim);
@@ -179,11 +179,12 @@ export async function createScene(canvas, { base = "", mobile = false } = {}) {
     resize(w, h, ratio) { dpr = ratio; const W = Math.max(2, Math.round(w * ratio)), H = Math.max(2, Math.round(h * ratio)); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } },
     ray(nx, ny) { const a = mat4.mulP(ivp, [nx, ny, -1]), b = mat4.mulP(ivp, [nx, ny, 1]); return [a, v3.norm(v3.sub(b, a))]; },
     pick(nx, ny) { if (!ivp) return null; const [o, d] = api.ray(nx, ny); return cast(car.proxy, [o[0], o[1], o[2] - st.carZ], d); },
+    castFrom(o, d) { return cast(car.proxy, [o[0], o[1], o[2] - st.carZ], d); },
     // rub a spot: ch 0 washes, ch 1 polishes
     stamp(p, n, r, ch, str) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, maskF); gl.viewport(0, 0, MASK, MASK); gl.useProgram(P.stamp.p); gl.bindVertexArray(quadVA); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.colorMask(ch === 0, ch === 1, false, false); gl.uniform2f(P.stamp.u.uAt, MASK, MASK); gl.uniform1f(P.stamp.u.uStr, str);
       const u = (p[2] + 2.6) / 5.2, go = (row, cu, cv, ru, rv) => { gl.uniform4f(P.stamp.u.uS, ru, rv * 0.25, row, 0); gl.uniform2f(P.stamp.u.uC, cu, (row + cv) * 0.25); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
-      const a = n.map(Math.abs); if (a[0] > 0.2) go(n[0] > 0 ? 0 : 1, u, p[1] / 1.3, r / 5.2, r / 1.3); if (a[1] > 0.2) go(2, u, (p[0] + 1.3) / 2.6, r / 5.2, r / 2.6); if (a[2] > 0.2) go(3, ((p[0] + 1.3) / 2.6) * 0.5 + (n[2] > 0 ? 0 : 0.5), p[1] / 1.3, r / 5.2, r / 1.3);
+      const a = n.map(Math.abs); if (a[0] > 0.2) go(p[0] > 0 ? 0 : 1, u, p[1] / 1.3, r / 5.2, r / 1.3); if (a[1] > 0.2) go(2, u, (p[0] + 1.3) / 2.6, r / 5.2, r / 2.6); if (a[2] > 0.2) go(3, ((p[0] + 1.3) / 2.6) * 0.5 + (n[2] > 0 ? 0 : 0.5), p[1] / 1.3, r / 5.2, r / 1.3);
       gl.colorMask(true, true, true, true); gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     },
     render(dt) {
@@ -195,7 +196,8 @@ export async function createScene(canvas, { base = "", mobile = false } = {}) {
       sizeMirror(Math.max(2, w >> 2), Math.max(2, h >> 2)); gl.bindFramebuffer(gl.FRAMEBUFFER, mir.f); gl.viewport(0, 0, mir.w, mir.h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); drawCar(true); drawGlass(true); gl.bindTexture(gl.TEXTURE_2D, mir.t); gl.generateMipmap(gl.TEXTURE_2D);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clearColor(0.03, 0.03, 0.035, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       drawCar(false);
-      const r = common(P.room, false); gl.uniform2f(r.u.uRes, w, h); r.f("uWetFloor", st.wetFloor); r.f("uSteam", st.steam); gl.bindVertexArray(roomVA); gl.drawArrays(gl.TRIANGLES, 0, 36);
+      if (st.door > 0) { const k = common(P.sky, false); gl.uniformMatrix4fv(k.u.uIVP, false, ivp); gl.depthFunc(gl.LEQUAL); gl.depthMask(false); gl.bindVertexArray(vaoEmpty); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true); gl.depthFunc(gl.LESS); }
+      const r = common(P.room, false); gl.uniform2f(r.u.uRes, w, h); r.f("uWetFloor", st.wetFloor); r.f("uSteam", st.steam); gl.bindVertexArray(roomVA); gl.drawArrays(gl.TRIANGLES, 0, st.door > 0 ? 42 : 36);
       drawGlass(false);
       if (time - plast < 2) { const p = common(P.part, false); p.f("uPx", h / Math.tan((c.fov * Math.PI) / 360) / 2); gl.bindVertexArray(partVA); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawArrays(gl.POINTS, 0, NP); gl.depthMask(true); gl.disable(gl.BLEND); }
       gl.bindVertexArray(null);

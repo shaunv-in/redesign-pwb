@@ -12,7 +12,7 @@ const vec2 HC = vec2(-.35, 2.35), HEXT = vec2(2.6, 1.95);
 const float S = .62, HH = .5369;                       // hexagon side, half height
 uniform vec3 uCam; uniform float uTime, uPix, uExpo;
 uniform sampler2D uSdfA, uSdfB, uNoise, uShadow;
-uniform float uHex[5]; uniform float uStrip, uDoor, uCarZ, uAmb, uWin;
+uniform float uHex[5]; uniform float uStrip, uDoor, uCarZ, uAmb, uWin, uDay;
 uniform vec3 uLamp; uniform float uLampOn;
 uniform sampler2D uSign; uniform vec4 uSignP; uniform vec2 uSignH; uniform float uSignI, uSignRow;   // plane x, centre z, centre y, rows | half sizes
 
@@ -53,7 +53,7 @@ vec3 irr(vec3 p, vec3 n){
   vec3 c = LED * e * 5.2;
   c += WARM * uStrip * (.95 * sat(n.y * .7 + .3) + .16);
   c += vec3(.62, .80, 1.) * uWin * .11 * sat(n.x * .7 + .35) * smoothstep(-4.5, 5., p.x);
-  c += vec3(.80, .9, 1.) * uDoor * (2.6 * sat(n.z * .75 + .25) * smoothstep(-6., 8., p.z) + .25);
+  c += vec3(.80, .9, 1.) * uDoor * uDay * (2.6 * sat(n.z * .75 + .25) * smoothstep(-6., 8., p.z) + .25);
   return c + uAmb * vec3(.075, .08, .09) * (1.2 + n.y * .5);
 }
 vec3 ceiling(vec2 q, float a){
@@ -66,15 +66,28 @@ vec3 ceiling(vec2 q, float a){
   float s = 0.; for(int i = 0; i < 2; i++){ float x = i == 0 ? 1.9 : -1.1, z = q.y - 3.2 * clamp(round(q.y / 3.2), -2., 2.); s += box(q.x - x, .055, a) * box(z, 1.1, a); }
   return c + WARM * uStrip * s * 13.;
 }
-vec3 outside(vec2 q){ return mix(vec3(.82, .90, 1.) * 3.2, vec3(.95, .98, 1.) * 4.6, smoothstep(.9, .2, q.y)) ; }
-vec3 doorWall(vec2 q, float a, float open){
+vec3 outside(vec3 p, vec3 r){                            // McPhillips in December, a stop or two overexposed from in here
+  float e = r.y / max(length(r.xz), 1e-3), az = r.x / max(abs(r.z), 1e-3) + p.x * .006;
+  vec3 haze = vec3(.86, .93, 1.) * 2.35, sky = mix(haze * .96, vec3(.30, .53, .92) * 1.6, smoothstep(0., .34, e));
+  float w = az * 5.2 + 40.3, k = floor(w), f = fract(w), hh = hash(vec2(k, 3.)), rf = (.030 + .050 * hh * hh) * smoothstep(0., .012, f) * smoothstep(1., .988, f);
+  vec3 brick = mix(vec3(.30, .34, .40), vec3(.42, .27, .21), step(.62, hash(vec2(k, 1.)))) * (.9 + .5 * hash(vec2(k, 8.)));
+  vec2 wg = vec2(fract(f * (3. + floor(hh * 4.))), fract(e * 46.)); float win = smoothstep(.22, .28, wg.x) * smoothstep(.78, .72, wg.x) * smoothstep(.30, .40, wg.y) * smoothstep(.86, .78, wg.y) * step(e, rf * .86); brick = mix(brick, vec3(1., .78, .46) * 1.5, win * step(.72, hash(vec2(k + floor(f * 7.), floor(e * 46.)))) ); brick *= 1. - .35 * win;
+  vec3 c = mix(mix(brick, haze, .30), sky, smoothstep(rf - .0016, rf + .0016, e));
+  c = mix(c, vec3(1.02, 1.06, 1.1) * 2.5, smoothstep(.0035, .0015, abs(e - rf)) * step(.012, rf) * .7);        // snow along the rooflines
+  float pole = smoothstep(.0028, .0016, abs(az + .165)) * step(e, .205) + smoothstep(.0016, .0008, abs(e - .186)) * step(abs(az + .165), .034) + smoothstep(.0010, .0004, abs(e - .180 + (az + .165) * (az + .165) * .05)) * .55;
+  c = mix(c, vec3(.16, .17, .19), sat(pole) * .82);
+  float dz = 1.5 / max(-e, .002); vec3 snow = mix(vec3(.80, .89, 1.) * 2.25, haze, smoothstep(8., 60., dz)); snow *= .90 + .20 * texture(uNoise, vec2(az * dz * .05, dz * .05)).r;
+  float road = smoothstep(15., 17., dz) * smoothstep(34., 29., dz); snow = mix(snow, vec3(.33, .36, .41) * 1.3, road * .62); snow += vec3(.5) * smoothstep(1.4, .2, abs(dz - 14.6)) * .5;
+  return mix(snow, c, smoothstep(-.0012, .0012, e)) * uDay;
+}
+vec3 doorWall(vec2 q, float a, float open, vec3 p, vec3 r){
   float w = box(q.x - .6, 2.15, a + .01), top = 3.35, lift = open * top;
   float ln = abs(fract(q.y / .56) - .5) * .56; float seam = 1. - smoothstep(.0, .012 + a, .28 - ln);
   vec3 panel = vec3(.30, .31, .33) * (.05 + .24 * uStrip + .05 * uAmb) * (1. - .5 * seam);
   vec3 block = vec3(.035, .037, .041) * (.25 + uStrip);
   float inDoor = w * smoothstep(top + a, top - a, q.y);
   vec3 c = mix(block, panel, inDoor);
-  return mix(c, outside(q), inDoor * smoothstep(lift + a, lift - a, q.y) * step(.001, open));
+  return mix(c, outside(p, r), inDoor * smoothstep(lift + a, lift - a, q.y) * step(.001, open));
 }
 vec3 wallFar(vec2 q, float a){                             // the hex wall without block detail, for reflections
   vec2 L = hexLight(q, a); return vec3(.052, .055, .061) * (hexWash(q) * .95 + .30 * uStrip + .08 * uAmb) + LED * (L.x * 34. + L.y * .5);
@@ -110,7 +123,7 @@ vec3 env(vec3 p, vec3 r, float cone, float pix){
       vec3 sh = texture(uShadow, vec2((h.x + 4.) / 8., (h.z - uCarZ + 4.24) / 8.)).rgb; sh *= sh;
       c = vec3(.085, .071, .052) * irr(h, vec3(0, 1, 0)) * .32 * mix(sh.b, sh.r, .5);
     }
-  } else c = doorWall(h.xy, a, r.z > 0. ? uDoor : 0.);
+  } else c = doorWall(h.xy, a, r.z > 0. ? uDoor : 0., p, r);
   if(uLampOn > 0.){ vec3 l = uLamp - p; float b = dot(l, r); if(b > 0.){ float d = length(l - r * b); c += uLampOn * vec3(1., .985, .95) * (box(d, .042, b * ap) * 30. + exp(-d * 22.) * .16); } }
   return c;
 }
@@ -125,6 +138,7 @@ vec3 tone(vec3 v){                                          // AgX (Troy Sobotka
   v = mat3(1.19687900512017, -.0528968517574562, -.0529716355144438, -.0980208811401368, 1.15190312990417, -.0980434501171241, -.0990297440797205, -.0989611768448433, 1.15107367264116) * v;
   return v;
 }
+vec3 glare(vec3 c, vec3 p){ return uDoor > 0. ? mix(c, vec3(.86, .93, 1.) * 2.3, smoothstep(10., 34., p.z) * .8) + vec3(.8, .9, 1.) * .05 * smoothstep(5., 11., p.z) : c; }
 vec3 outc(vec3 c, vec2 fc){ return tone(c) + (hash(fc + fract(uTime) * 61.) - .5) / 170.; }
 `;
 
@@ -211,7 +225,7 @@ void main(){
   float pol = max(smoothstep(-.06, .06, vO.z - uPolZ + (n1.r - .5) * .1), m.g), sw = uSwirl * (1. - pol); cone += sw * .030;
   float drop = 0.; vec3 dropN = Nc;
   if(uBeads > 0.){
-    vec2 du = q.uv * 2.6; vec4 b1 = textureGrad(uDrops, du, q.gx * 2.6, q.gy * 2.6), b2 = textureGrad(uDrops, du * 2.3 + .41, q.gx * 5.98, q.gy * 5.98);
+    vec2 du = q.uv * 1.75; vec4 b1 = textureGrad(uDrops, du, q.gx * 1.75, q.gy * 1.75), b2 = textureGrad(uDrops, du * 2.4 + .41, q.gx * 4.2, q.gy * 4.2);
     float k1 = step(1. - uBeads, b1.a) * smoothstep(.02, .22, b1.b), k2 = step(1. - uBeads * 1.1, b2.a) * smoothstep(.02, .22, b2.b) * (1. - k1);
     drop = max(k1, k2); vec2 g = (k1 > 0. ? b1.rg : b2.rg) * 2. - 1.; dropN = normalize(Nc + (q.T * g.x + q.B * g.y) * 1.15 * drop); }
   float film = 0., fe = 0., soap = 0.;
@@ -243,8 +257,8 @@ void main(){
     c += gl * sw * vAo; }
   if(uFilmOn > 0.){
     c = mix(c, vec3(.72, .80, .84) * (E * .42 + .012) + env(vP, normalize(R + (n2.rgb - .5) * .5), .12, pix) * .12, soap * .88) + LED * fe * (.55 + E * .5);
-    c += film * vec3(.05, .42, .42) * (.0022 + .07 * pow(1. - nv, 4.)) * uFilmTint;
-    for(int i = 0; i < uCuts; i++){ vec4 k = uCut[i]; if(k.w > 0.){ float ds = length(vO - k.xyz); c += film * LED * exp(-ds * ds * 90000.) * k.w * 1.2; } } }
+    c += film * vec3(.05, .42, .42) * (.0017 + .05 * pow(1. - nv, 4.)) * uFilmTint;
+    for(int i = 0; i + 1 < uCuts; i++){ vec4 k = uCut[i], j = uCut[i + 1]; if(k.w > 0. && j.w > 0.){ vec3 ab = j.xyz - k.xyz, ap = vO - k.xyz; float h = sat(dot(ap, ab) / max(dot(ab, ab), 1e-6)), ds = length(ap - ab * h); c += film * LED * (exp(-ds * ds * 160000.) * .9 + exp(-ds * ds * 12000.) * .05) * j.w; } } }
   c += edge * step(.001, abs(uWrapZ) - 3. < 0. ? 1. : 0.) * (LED * .10 + clear * .05);
 
   // --- water, foam and grime sit on top
@@ -255,7 +269,7 @@ void main(){
     c = mix(c * (1. - .75 * sat(d * 2.2)), dc, th);
     if(ws.y > 0.){ vec4 fb = nz(q, 6.5, vec2(0, uTime * .03)), fc2 = nz(q, 2.4, vec2(0, uTime * .06)); float t = ws.y * smoothstep(.30, .52, fc2.r * .6 + fb.g * .4 + ws.y * .22);
       c = mix(c, vec3(.86, .90, .93) * E * (.30 + .16 * fb.b) * mix(.6, 1., vAo), t * .94); } }
-  o = vec4(outc(c, gl_FragCoord.xy), 1);
+  o = vec4(outc(glare(c, vP), gl_FragCoord.xy), 1);
 }`;
 
 // ------------------------------------------------------------------ glass
@@ -277,7 +291,7 @@ void main(){
   vec3 E = irr(vP, N); float th = smoothstep(.05, .66, d); vec3 dc = DIRT(n2.r * .6 + n1.g * .4) * E * .30;
   c = mix(c, dc, th); a = mix(a, 1., th * .96);
   if(ws.y > 0.){ float t = ws.y * smoothstep(.34, .56, nz(q, 2.4, vec2(0, uTime * .06)).r * .6 + n2.g * .4 + ws.y * .2); c = mix(c, vec3(.86, .9, .93) * E * .36, t * .9); a = mix(a, 1., t * .9); }
-  o = vec4(outc(c, gl_FragCoord.xy), sat(a));
+  o = vec4(outc(glare(c, vP), gl_FragCoord.xy), sat(a));
 }`;
 
 // ------------------------------------------------------------------ trim, cabin, wheels, lamps
@@ -299,7 +313,7 @@ void main(){
   if(uCheap > .5){ o = vec4(c, 1); return; }
   if(uDirt > 0. && !cabin){ Proj q = project3(vO, nf); vec4 n1 = nz(q, .34, vec2(0)), n2 = nz(q, 1.7, vec2(.37)); vec3 ws = washState(vO, n1, n2, vec4(0)); float out1 = smoothstep(.55, .9, abs(vO.x));
     float d = sat((.55 + .6 * n2.g) * uDirt) * ws.x * out1 * (k == 5 ? .55 : .9); c = mix(c, DIRT(n2.r) * .9 * E * .32 * mix(.35, 1., vAo), smoothstep(.05, .75, d)); }
-  o = vec4(outc(c, gl_FragCoord.xy), 1);
+  o = vec4(outc(glare(c, vP), gl_FragCoord.xy), 1);
 }`;
 
 // ------------------------------------------------------------------ the bay
@@ -319,7 +333,11 @@ vec3 blockWall(vec2 q){
 }
 void main(){
   vec3 V = normalize(uCam - vP), c; float px = length(fwidth(vP)); 
-  if(vP.y < .0005){
+  if(vP.y < .0005 && vP.z > BMAX.z){
+    vec3 sh = texture(uShadow, vec2((vP.x + 4.) / 8., (vP.z - uCarZ + 4.24) / 8.)).rgb; sh *= sh; c = outside(uCam, -V) * mix(.36, 1., sh.b);
+    float tk = smoothstep(.17, .10, abs(abs(vP.x - .0) - .98)); c *= 1. - .22 * tk * smoothstep(9., 9.6, vP.z) * step(vP.z, uCarZ + .6);
+  }
+  else if(vP.y < .0005){
     vec2 q = vP.xz; vec4 n1 = texture(uNoise, q * .085), n2 = texture(uNoise, q * .41 + .2), n3 = texture(uNoise, q * 2.3), n4 = texture(uNoise, q * 9.);
     float st = smoothstep(.40, .62, n1.r * .62 + n2.r * .38), pud = smoothstep(.50 + uWetFloor * .10, .43 + uWetFloor * .10, n1.r * .55 + n2.g * .45);
     vec3 alb = mix(vec3(.060, .050, .038), vec3(.165, .136, .099), st) * (.74 + .52 * n3.g) * (.86 + .28 * n4.a) * mix(1., .46, pud);
@@ -334,10 +352,13 @@ void main(){
   else if(vP.x < BMIN.x + .001) c = blockWall(vP.zy);
   else if(vP.x > BMAX.x - .001) c = nearWall(vP.zy, px);
   else if(vP.y > BMAX.y - .001) c = ceiling(vP.xz, px);
-  else c = doorWall(vP.xy, px, vP.z > 0. ? uDoor : 0.);
+  else { if(vP.z > 0. && uDoor > 0. && abs(vP.x - .6) < 2.15 && vP.y < uDoor * 3.35) discard; c = doorWall(vP.xy, px, 0., uCam, -V); }
   float dist = length(uCam - vP); c += LED * uSteam * .012 * dist * (uHex[0] + uHex[1] + uHex[2] + uHex[3] + uHex[4]) * .2;
   o = vec4(outc(c, gl_FragCoord.xy), 1);
 }`;
+
+export const SKY_VS = HEAD + `out vec2 vU; void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); vU = p * 2. - 1.; gl_Position = vec4(vU, .99999, 1); }`;
+export const SKY_FS = HEAD + ROOM + `in vec2 vU; uniform mat4 uIVP; out vec4 o; void main(){ vec4 a = uIVP * vec4(vU, 1, 1); o = vec4(outc(outside(uCam, normalize(a.xyz / a.w - uCam)), gl_FragCoord.xy), 1); }`;
 
 // ------------------------------------------------------------------ spray, mist, gravel, snow
 export const PART_VS = HEAD + `layout(location=0) in vec4 aA; layout(location=1) in vec4 aB; uniform mat4 uVP; uniform float uTime, uPx; out float vL; flat out float vT; out vec3 vP;
