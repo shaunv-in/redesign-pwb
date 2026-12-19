@@ -34,6 +34,12 @@ export const GROUPS = [
     { id: "roof", name: "Roof", price: () => [400, null], h: () => 0, sq: () => null },
     { id: "full", name: "Full colour change", price: (v) => [{ car: 3500, suv: 4000, large: 4500, show: 4500 }[v], null], h: () => 0, sq: () => null },
   ] },
+  { id: "extra", name: "While it's here", multi: true, options: [
+    { id: "engine", name: "Engine bay detail", note: "Already part of the full package", skip: (p) => p.detail?.includes("full"), price: () => [60, 60], h: () => 1, sq: () => "5NKIASN7IRJG7OURYRZ2HIVE" },
+    { id: "lamps", name: "Headlight restoration, pair", price: () => [80, 80], h: () => 1, sq: () => "3SRPJUVNXH4P5FT4TCSTUYSE" },
+    { id: "under", name: "Undercoating", note: "Rust protection, 2-year warranty", price: () => [450, 450], h: () => 0.5, sq: () => "EHYKXJN6CCBQXT3FNZ5NE244" },
+    { id: "remote", name: "Remote starter", note: "From your phone, or a 2-way Compustar from $615", price: () => [525, null], h: () => 0, sq: () => "CE2BUY54TJOHYBPACPQCEVTV" },
+  ] },
 ];
 
 // The current offer, straight from the shop's 4 December post. It hides itself when December is over in Winnipeg.

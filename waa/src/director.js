@@ -39,7 +39,7 @@ const ROW = [[3.44, 0], [3.52, 1], [3.585, 1], [3.665, 2], [3.725, 2], [3.80, 3]
 
 export function createDirector(scene, { reduced }) {
   const st = scene.st, q = (s) => [...document.querySelectorAll(s)], beats = q("[data-beat]").map((el) => ({ el, id: el.dataset.beat, copy: el.querySelector(".copy"), o: 1 })), film = beats.filter((b) => !["price", "out"].includes(b.id)), price = beats.find((b) => b.id === "price"), out = beats.find((b) => b.id === "out");
-  const d = { g: 0, mode: "film", tall: false, vlt: 0.35, wrap: { from: WRAPS.at(-1), to: WRAPS[0], t: 0, live: false }, desk: 0, yaw: 0.95, yawTo: 0.95, sel: null, anim: {}, visible: true, washed: false, hasWiped: false, px: 0, py: 0, tx: 0, ty: 0, light: all(0), power: 0 };
+  const d = { g: 0, mode: "film", tall: false, vlt: 0.35, wrap: { from: WRAPS.at(-1), to: WRAPS[0], t: 0, live: false }, desk: 0, yaw: 0.95, yawTo: 0.95, sel: null, anim: {}, visible: true, washed: false, hasWiped: false, px: 0, py: 0, tx: 0, ty: 0, light: all(0), power: 0, o: 0 };
   let G = 0, outT = 0, vh = innerHeight, vw = innerWidth;
 
   d.measure = () => { vh = innerHeight; vw = innerWidth; d.tall = vw < 900 && vw < vh * 1.15; for (const b of beats) { const r = b.el.getBoundingClientRect(); b.top = r.top + scrollY; b.h = r.height; } const desk = document.querySelector(".desk"); d.desk = d.tall ? 0 : desk.getBoundingClientRect().width / vw; };
@@ -56,14 +56,14 @@ export function createDirector(scene, { reduced }) {
   // time based moves, for things a person sets off rather than scrolls through
   const go = (k, to, dur = 1.2) => { const a = d.anim[k]; if (a && a.to === to) return; d.anim[k] = { from: a ? a.v : to, to, t: 0, dur, v: a ? a.v : to }; };
   d.setWrap = (w) => { const p = d.wrap; if (p.to === w && p.live) return; d.wrap = { from: p.live ? p.to : WRAPS.at(-1), to: w, t: 0, live: true }; };
-  d.look = (yaw) => (d.yawTo = yaw);
+  d.look = (yaw) => { if (Number.isFinite(yaw)) d.yawTo = yaw; };
   const put = (c, k = 1) => { if (d.cam) { c = d.cam; k = 0; } const f = c[6] * Math.PI / 360; let fov = c[6]; const asp = vw / vh; if (!d.tall && asp < 1.62) fov = Math.atan(Math.tan(f) * Math.min(1.7, 1.62 / asp)) * 360 / Math.PI; if (d.tall && asp > 0.48) fov = Math.atan(Math.tan(f) * Math.max(0.72, 0.48 / asp)) * 360 / Math.PI;
     const rx = Math.atan2(c[0] - c[3], c[2] - c[5]), ax = d.px * 0.16 * k, ay = d.py * 0.09 * k; st.cam.p = [c[0] + Math.cos(rx) * ax, Math.max(0.2, c[1] - ay), c[2] - Math.sin(rx) * ax]; st.cam.t = [c[3], c[4], c[5]]; st.cam.fov = fov; st.cam.sx = c[7]; st.cam.sy = c[8]; };
   let flick = 0, steady = "";
 
   d.update = (dt) => {
     const jump = Math.abs(G - d.g); d.g = reduced ? G : jump > 1.4 ? mix(d.g, G, 1 - Math.exp(-dt * 14)) : mix(d.g, G, 1 - Math.exp(-dt * 7.5)); if (Math.abs(G - d.g) < 1e-4) d.g = G;
-    let g = d.g; if (reduced && d.mode === "film") { const i = Math.floor(g); g = i + (i === 3 ? 0.86 : i === 1 ? 0.45 : 0.55); if (i === 0) g = 0; }
+    let g = d.g; if (reduced && d.mode === "film") { const i = Math.floor(g); g = i + (i === 3 ? 0.86 : i === 1 ? 0.45 : i === 2 ? 0.24 : 0.55); if (i === 0) g = 0; }
     const k = 1 - Math.exp(-dt * 5); d.px += (d.tx - d.px) * k; d.py += (d.ty - d.py) * k;
     for (const a of Object.values(d.anim)) { a.t = Math.min(1, a.t + dt / a.dur); a.v = mix(a.from, a.to, reduced ? 1 : ease(a.t)); }
     d.power = Math.min(4, d.power + dt); flick += dt;
@@ -72,6 +72,7 @@ export function createDirector(scene, { reduced }) {
     const graphite = WRAPS.at(-1); st.colA = graphite.col; st.finA = graphite.fin; st.colB = graphite.col; st.finB = graphite.fin; st.wrapZ = 9;
     const wrapNow = () => { const w = d.wrap; w.t = Math.min(1, w.t + dt / 1.5); st.colA = w.from.col; st.finA = w.from.fin; st.colB = w.to.col; st.finB = w.to.fin; st.wrapZ = mix(2.9, -2.6, ease(reduced ? 1 : w.t)); };
 
+    if (d.mode !== "out") d.o = 0;
     if (d.mode === "film") {
       put(track(d.tall ? TALL : WIDE, g), g > 2.9 && g < 4 ? 0.22 : 1); hex = track(HEX, g); st.strip = track(STRIP, g); st.win = track(WIN, g);
       const grimy = g < 1.98; st.dirt = grimy ? 1 : 0; st.washZ = track(FRONT.wash, g, 1); st.foam = sm(1.04, 1.10, g) * (1 - sm(1.80, 1.9, g)); st.wetFloor = mix(0.35, 0.95, sm(1.05, 1.6, g)) - 0.5 * sm(2, 2.6, g); st.steam = 0.22 * sm(1.05, 1.3, g) * (1 - sm(1.7, 2.1, g));
@@ -90,7 +91,7 @@ export function createDirector(scene, { reduced }) {
       if (s.wrap === "full") { d.setWrap(s.colour || WRAPS[0]); wrapNow(); } else if (d.wrap.live && d.wrap.to !== graphite) { d.setWrap(graphite); wrapNow(); } else if (d.wrap.live) wrapNow();
       d.yaw += (d.yawTo - d.yaw) * (1 - Math.exp(-dt * 4)); const R = d.tall ? 6.2 : 5.75, y = d.yaw; put(cam(Math.sin(y) * R, 1.25, Math.cos(y) * R - 0.1, 0, 0.66, -0.05, d.tall ? 60 : 50, -d.desk, d.tall ? 0.50 : 0), 0.4);
     } else {
-      const t = outT; hex = all(1); st.dirt = 0; st.strip = 0.5; st.win = 1.2; st.door = sm(0.30, 0.62, t); const z = clamp((t - 0.58) / 0.42), m = z * z * (1.4 - 0.4 * z); st.carZ = m * 13.5; st.spin = st.carZ / 0.384; st.tail = 0.25 + 0.9 * (1 - sm(0.55, 0.64, t)); st.head = sm(0.40, 0.5, t); st.cabin = 1.5; st.tintZ = -3; st.vlt = 0.2; st.vltFront = 0.5; if (d.wrap.live) { d.wrap.t = 1; wrapNow(); }
+      d.o = reduced ? outT : mix(d.o, outT, 1 - Math.exp(-dt * 3.2)); if (Math.abs(outT - d.o) < 5e-4) d.o = outT; const t = d.o; hex = all(1); st.dirt = 0; st.strip = 0.5; st.win = 1.2; st.door = sm(0.30, 0.62, t); const z = clamp((t - 0.58) / 0.42), m = z * z * (1.4 - 0.4 * z); st.carZ = m * 13.5; st.spin = st.carZ / 0.384; st.tail = 0.25 + 0.9 * (1 - sm(0.55, 0.64, t)); st.head = sm(0.40, 0.5, t); st.cabin = 1.5; st.tintZ = -3; st.vlt = 0.2; st.vltFront = 0.5; if (d.wrap.live) { d.wrap.t = 1; wrapNow(); }
       const e = ease(clamp((t - 0.4) / 0.6)); put(d.tall ? cam(mix(2.5, 2.1, e), mix(1.2, 1.35, e), mix(-6.4, -5.2, e), 0.25, 0.95, mix(1, 4, e), 50, 0, 0.30) : cam(mix(3.3, 2.5, e), mix(1.05, 1.25, e), mix(-5.4, -4.9, e), 0.35, 0.9, mix(0.6, 4, e), 40, 0.30), 0.6);
     }
     // the lights catch one at a time when the bay first opens

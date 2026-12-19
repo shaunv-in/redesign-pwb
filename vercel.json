@@ -63,7 +63,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "private, max-age=31536000, immutable"
+          "value": "private, max-age=604800"
         }
       ]
     },

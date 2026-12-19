@@ -56,7 +56,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;text-d
 .pane{isolation:isolate} #stage::before,#stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(90deg,color-mix(in srgb,var(--bay) 84%,transparent),color-mix(in srgb,var(--bay) 38%,transparent) 38%,transparent 60%)} #stage[data-s=hero]::before,#stage[data-s=copy]::after{opacity:1}
 .copy{display:grid;gap:1.25rem;justify-items:start;max-width:min(35rem,44vw)} .hero .copy{max-width:min(54rem,62vw)} .hero .copy p{font-size:clamp(1.05rem,1.35vw,1.25rem);max-width:34ch}
 .acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.35rem}
-.beat{scroll-margin-top:-30svh} .hero,.price{scroll-margin-top:0} .out{scroll-margin-top:-100svh}
+.beat{scroll-margin-top:-30svh} .hero{scroll-margin-top:0} #work,#straight,#price{scroll-margin-top:calc(var(--bar)*-1)} .out{scroll-margin-top:-100svh}
 .hint{transition:opacity .5s;opacity:0;position:absolute;right:var(--pad);bottom:clamp(1.5rem,6svh,4.5rem);color:var(--steel)}
 .rates{display:grid;gap:.8rem;width:100%;margin:.35rem 0} .rates li{display:grid;grid-template-columns:1fr auto;column-gap:1.5rem;align-items:baseline} .rates b{font-weight:600} .rates span{grid-column:1;color:var(--steel);font-size:.9rem;line-height:1.35} .rates em{grid-area:1/2;font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .motto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -91,9 +91,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:2.75rem;he
 
 /* price it: the car stays on the left, the sheet scrolls on the right */
 .price{pointer-events:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38rem)} .desk{grid-column:2;background:var(--bay);padding:clamp(4.5rem,9vw,7rem) var(--pad) 0 clamp(1.25rem,3vw,3rem);display:grid;gap:1rem;align-content:start;min-height:100svh}
+.turn{position:sticky;top:calc(100svh - 4rem);align-self:start;padding-left:var(--pad);color:var(--steel);pointer-events:none}
 #quote{display:grid;gap:2rem;margin-top:1.25rem} fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:.45rem} legend{padding:0;margin-bottom:.7rem;font:800 1.2rem/1.1 var(--disp);font-stretch:112%}
 .pick{position:relative;display:grid;grid-template-columns:1.75rem 1fr auto;gap:.15rem .85rem;align-items:center;min-height:2.9rem;padding:.35rem 0;cursor:pointer} .pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer} .pick i{width:1.75rem;height:1.52rem;background:var(--steel);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);position:relative} .pick i::after{content:"";position:absolute;inset:2px;background:var(--bay);clip-path:inherit;transition:background-color .15s} .pick input:checked+i{background:var(--led)} .pick input:checked+i::after{background:var(--accent);inset:4px} .pick:hover i{background:var(--led)} .pick input:focus-visible+i{outline:2px solid var(--accent);outline-offset:4px} .pick em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap} .pick small{grid-column:2/4;color:var(--steel);font-size:.88rem;line-height:1.3;margin-top:-.2rem} .pick.off{opacity:.45}
-.row{display:flex;flex-wrap:wrap;gap:.2rem 1.75rem} .field{display:grid;gap:.4rem} .field label{font-weight:600} .field input{width:100%;min-height:3rem;padding:0 1rem;border:1.5px solid var(--steel);border-radius:0;background:var(--block);color:var(--led);font:inherit;caret-color:var(--accent)} .field input::placeholder{color:var(--steel);opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:.2rem 1.75rem} .row .small{flex-basis:100%} .field{display:grid;gap:.4rem} .field label{font-weight:600} .field input{width:100%;min-height:3rem;padding:0 1rem;border:1.5px solid var(--steel);border-radius:0;background:var(--block);color:var(--led);font:inherit;caret-color:var(--accent)} .field input::placeholder{color:var(--steel);opacity:1}
 .sum{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin:2rem calc(var(--pad)*-1) 0 calc(clamp(1.25rem,3vw,3rem)*-1);padding:1.1rem var(--pad) max(1.1rem,env(safe-area-inset-bottom)) clamp(1.25rem,3vw,3rem);background:var(--block)} .sum .total{font:800 clamp(1.5rem,2.6vw,2.15rem)/1 var(--disp);font-stretch:106%;letter-spacing:-.02em;font-variant-numeric:tabular-nums} .fine{display:grid;gap:.5rem;margin-top:1.5rem;color:var(--steel)} .fine:empty{display:none} .link{background:none;border:0;padding:.6rem 0;font:inherit;color:var(--led);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;cursor:pointer} .nb{white-space:nowrap}
 
 .out address{font-style:normal;display:grid;gap:.9rem;font-size:1.12rem} .out address a{font-weight:600}
@@ -106,7 +107,7 @@ footer{position:relative;z-index:2;background:var(--bay);padding:2rem var(--pad)
   .hint{right:var(--pad);bottom:auto;top:57svh;font-size:.95rem}
   .nsx,.aj{grid-template-columns:1fr} .nsx{gap:2rem} .nsx-car{height:auto} .aj img{order:0;margin-bottom:2rem} .aj-copy{order:1}
   .myths,.quotes{grid-template-columns:1fr} .quotes blockquote:first-child{grid-row:auto} .rules>div{grid-template-columns:1fr;gap:.15rem}
-  .price{grid-template-columns:1fr;padding-top:48svh} .desk{grid-column:1;padding-inline:var(--pad);padding-top:2.25rem} .sum{margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);gap:.75rem} .sum .btn{padding:0 1.4rem} .truck figcaption{align-items:start}
+  .price{grid-template-columns:1fr;padding-top:48svh} .turn{position:absolute;top:calc(48svh - 2.6rem);font-size:.95rem} .desk{grid-column:1;padding-inline:var(--pad);padding-top:2.25rem} .sum{margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);gap:.75rem} .sum .btn{padding:0 1.4rem} .truck figcaption{align-items:start}
 }
 
 /* no WebGL, or no JavaScript: the same shots as stills */

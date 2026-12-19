@@ -55,7 +55,7 @@ async function boot() {
   const size = () => { const r = stage.getBoundingClientRect(); if (r.width !== W || Math.abs(r.height - H) > 120) { W = r.width; H = r.height; scene.resize(W, H, dpr); busy = performance.now() + 400; } d.measure(); };
   let busy = 0; addEventListener("resize", size); new ResizeObserver(() => d.measure()).observe(document.body); size(); document.fonts.ready.then(() => d.measure());
 
-  hooks.wrap = (w) => d.setWrap(w); hooks.vlt = (v) => { d.vlt = v; }; d.vlt = SHADES[+vlt.value] / 100; hooks.pick = (s, last) => { d.sel = s; if (last) d.look({ detail: 1.05, paint: 0.75, film: 0.5, tint: 1.75, wrap: 0.95 }[last]); }; hooks.pick(picked);
+  hooks.wrap = (w) => d.setWrap(w); hooks.vlt = (v) => { d.vlt = v; }; d.vlt = SHADES[+vlt.value] / 100; hooks.pick = (s, last) => { d.sel = s; const y = { detail: 1.05, paint: 0.75, film: 0.5, tint: 1.75, wrap: 0.95 }[last]; if (y) d.look(y); }; hooks.pick(picked);
 
   // ------------------------------------------------ hands on the car
   let prev = null, lamp = [0.5, 1.5, 2.8], lampTo = null, wiped = false, t0 = 0; const ui = (t) => t instanceof Element && t.closest("a,button,input,label,select,.sheet,.solid,footer");
