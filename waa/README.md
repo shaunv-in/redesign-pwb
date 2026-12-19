@@ -8,12 +8,12 @@ Concept site for Winnipeg Auto Aesthetics, served at `/WAA` behind a password.
 | To change | Edit |
 | --- | --- |
 | Words | `src/index.html` |
-| Prices, hours, booking links, the December offer | `src/config.js` (the short lists in the film sections are in `index.html`) |
+| Prices, hours, booking links, the December offer, wrap colours | `src/config.js` |
 | Colours, type, layout | `src/styles.css`, tokens at the top |
-| Camera moves and what happens when | `src/director.js` |
-| The bay and the paint | `src/scene/` |
+| Before/after sliders, water, tint, wraps, the ending | `src/main.js`, `src/compare.js`, `src/water.js` |
+| The price calculator | `src/quote.js`, `src/prices.js` |
 | Password | `gate.js`: `sha256("hexlight" + PASSWORD IN CAPITALS)` |
 
-Everything in `tools/` runs offline in Blender or Node and only needs rerunning if the car, the gate pictures or the lettering on the door change.
+Photos are the shop's own, with licence plates covered. Three pictures were made for the concept and should be replaced with real ones before anything ships: the white SUV in the tint section, the wide left edge of the hero, and the wide left edge of the outside shot. The closing clip is a composite of the shop's own photos.
 
-3D car: [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) by Eric Chadwick, DGG, CC BY 4.0, modified. Fonts: Anybody and Radio Canada, SIL OFL. Mesh decoder: meshoptimizer, MIT.
+Fonts: Barlow, SIL OFL. Icons: Phosphor, MIT.

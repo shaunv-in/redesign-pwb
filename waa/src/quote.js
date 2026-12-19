@@ -1,42 +1,33 @@
-// "Price it yourself": a plain form over the posted prices. It adds up, writes the text message, and tells the bay what to light.
-import { GROUPS, VEHICLES, OFFER, WRAPS, book, PHONE, EMAIL } from "./config.js";
-const $ = (n) => "$" + n.toLocaleString("en-CA"), el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
-const WRAP_FULL = GROUPS.find((g) => g.id === "wrap").options.find((o) => o.id === "full");
-const span = ([a, b]) => (b === null ? "from " + $(a) : a === b ? $(a) : `${$(a)} to ${$(b)}`), hrs = (h) => `${h} hour${h === 1 ? "" : "s"}`, SHADES = [50, 35, 20, 5];
-export function createQuote(form, sum, fine, onChange) {
-  const s = { v: "car", used: false, pick: {}, shade: 35, colour: WRAPS[0], car: "" };
-  const pick = (type, name, val, label, right = "", small = "") => `<label class="pick" data-k="${name}:${val}"><input type="${type}" name="${name}" value="${val}"><i></i><span>${label}</span><em>${right}</em>${small ? `<small>${small}</small>` : ""}</label>`;
-  form.append(el(`<fieldset><legend>Your car</legend><div>${Object.entries(VEHICLES).map(([k, n]) => pick("radio", "v", k, n)).join("")}</div><div class="row">${pick("radio", "age", "new", "New")}${pick("radio", "age", "used", "Used")}</div></fieldset>`));
-  for (const g of GROUPS) { const f = el(`<fieldset data-g="${g.id}"><legend>${g.name}</legend><div>${g.options.map((o) => pick("checkbox", g.id, o.id, o.name, " ", o.note || "")).join("")}</div></fieldset>`);
-    if (g.id === "tint") f.append(el(`<div class="row" id="shade" role="group" aria-label="Shade, percent of light let through" hidden>${SHADES.map((x) => pick("radio", "shade", x, x + "%")).join("")}<p class="small">Front doors stay at 50%. That's the Manitoba limit.</p></div>`));
-    if (g.id === "wrap") f.append(el(`<div class="swatches" id="colour" role="group" aria-label="Wrap colour" hidden>${swatches(WRAPS.slice(0, -1))}</div>`)); form.append(f); }
-  form.append(el(`<div class="field"><label for="car">Year, make and model</label><input id="car" name="car" type="text" maxlength="60" placeholder="2021 Civic Si"></div>`));
-  form.elements.v.value = "car"; form.elements.age.value = "new"; form.elements.shade.value = "35";
+// Tick what you want, get a total, send the shop a ready-written message.
+import { OPTIONS, OFFER, VEHICLES, book, PHONE, EMAIL } from "./config.js"; import { priceHTML, span, hrs, $$$ } from "./prices.js"; import { icon } from "./icons.js";
+export function createQuote(form, mini, extras) {
+  const list = form.querySelector("#list"), sum = form.querySelector("#sum"), pick = new Set(), open = new Set(["detailing"]); let v = "car", car = "", total = "";
+  const byId = (id) => OPTIONS.find((o) => o.id === id), live = () => OPTIONS.filter((o) => pick.has(o.id) && o.price(v));
 
-  const chosen = () => GROUPS.flatMap((g) => g.options.filter((o) => s.pick[g.id]?.includes(o.id)).map((o) => ({ g, o })));
-  function draw() {
-    for (const g of GROUPS) for (const o of g.options) if (o.skip?.(s.pick)) s.pick[g.id] = (s.pick[g.id] || []).filter((x) => x !== o.id);
-    for (const g of GROUPS) for (const o of g.options) { const L = form.querySelector(`[data-k="${g.id}:${o.id}"]`), I = L.firstElementChild, off = (o.needs && !s.pick[g.id]?.includes(o.needs)) || o.skip?.(s.pick); I.checked = !!s.pick[g.id]?.includes(o.id); I.disabled = !!off; L.classList.toggle("off", !!off); L.querySelector("em").textContent = span(o.price(s.v, s.used)); }
-    form.querySelector("#shade").hidden = !s.pick.tint?.includes("around"); form.querySelector("#colour").hidden = !s.pick.wrap?.includes("full"); mark(form.querySelector("#colour"), s.colour);
-    const c = chosen(), lo = c.reduce((a, { o }) => a + o.price(s.v, s.used)[0], 0), open = c.some(({ o }) => o.price(s.v, s.used)[1] === null), hi = c.reduce((a, { o }) => a + (o.price(s.v, s.used)[1] ?? o.price(s.v, s.used)[0]), 0), h = c.reduce((a, { o }) => a + o.h(s.v, s.used), 0), untimed = c.some(({ o }) => !o.h(s.v, s.used) && o.id !== "wheels");
-    if (!c.length) { sum.innerHTML = `<p class="total">$0</p><p class="small live">Nothing picked yet, so the car stays dirty.</p>`; fine.innerHTML = ""; return tell(c); }
-    const total = open ? "from " + $(lo) : span([lo, hi]), time = h ? `About ${hrs(h)} in the shop${untimed ? ", plus the quoted work" : ""}.` : "Shop time is quoted with the job.";
-    const lines = c.map(({ g, o }) => `- ${["film", "tint", "wrap"].includes(g.id) ? g.name + ": " + o.name[0].toLowerCase() + o.name.slice(1) : o.name}${o.id === "around" ? ` at ${s.shade}%${s.shade < 50 ? " (front doors at 50%)" : ""}` : o === WRAP_FULL ? `, ${s.colour.name}` : ""}`), msg = `Hi WAA, can I get a price on this?\n${s.car ? s.car : VEHICLES[s.v]}, ${s.used ? "used" : "new"}\n${lines.join("\n")}\nYour site says ${total} before tax.\nWhen could I bring it in?`;
-    const one = c.filter(({ o }) => o.id !== "wheels"), id = one.length === 1 ? one[0].o.sq(s.v, s.used) : null, back = Math.round((lo * OFFER.back) / 5) * 5, live = Date.now() < OFFER.until;
-    sum.innerHTML = `<p class="total">${total[0].toUpperCase() + total.slice(1)}</p><a class="btn" href="sms:${PHONE}?&body=${encodeURIComponent(msg)}"><span>Text this to us</span></a>`;
-    fine.innerHTML = `<p>Before tax. ${time}</p>${live ? `<p>Until December 31, 15% comes back as a WAA gift card on eligible appointments${back >= 20 ? `. On this, about ${$(back)}` : ""}.</p>` : ""}<p class="row"><a class="link" href="${book(id)}">${id ? "Book this on Square" : "Book on Square"}</a><a class="link" href="mailto:${EMAIL}?subject=${encodeURIComponent("Quote request")}&body=${encodeURIComponent(msg)}">Email it</a><button class="link" type="button" data-copy>Copy it</button></p>`;
-    fine.querySelector("[data-copy]").onclick = async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(msg); b.textContent = "Copied"; } catch { b.textContent = "Couldn't copy, try Email"; } setTimeout(() => (b.textContent = "Copy it"), 1800); };
-    tell(c);
+  function paint() {                                                              // rebuild the rows for this vehicle, then add the parts that need a browser
+    list.innerHTML = priceHTML(v, null);
+    for (const g of list.querySelectorAll(".group")) { const id = g.dataset.g, h = g.querySelector("h3"), b = document.createElement("button"); b.type = "button"; b.append(...h.childNodes); b.insertAdjacentHTML("beforeend", icon("down")); h.append(b); const ul = g.querySelector("ul"); ul.id = "g-" + id; b.setAttribute("aria-controls", ul.id); const show = () => { g.toggleAttribute("data-open", open.has(id)); b.setAttribute("aria-expanded", open.has(id)); }; b.onclick = () => { open.has(id) ? open.delete(id) : open.add(id); show(); }; show(); }
+    for (const i of list.querySelectorAll(".item i")) i.innerHTML = icon("check"); marks(); total_();
   }
-  const tell = (c, last) => onChange({ detail: s.pick.detail?.[0], correct: s.pick.paint?.includes("correct"), ceramic: s.pick.paint?.includes("ceramic"), film: s.pick.film?.[0], tint: s.pick.tint?.[0], wrap: s.pick.wrap?.[0], vlt: s.shade / 100, colour: s.colour, hex: GROUPS.filter((g) => g.hex !== undefined).map((g) => !!s.pick[g.id]?.length) }, s.last);
+  const marks = () => { for (const l of list.querySelectorAll(".item")) { const o = byId(l.dataset.id), i = l.querySelector("input"), off = !!o.needs && !o.needs.some((n) => pick.has(n)); i.checked = pick.has(o.id); i.disabled = off; l.classList.toggle("off", off); } };
+  const label = (o) => { const n = o.name[0].toLowerCase() + o.name.slice(1), x = extras(); return o.group.id === "film" ? `Film: ${n}` : o.group.id === "tint" ? `Tint: ${n}${o.id === "around" && x.shade ? ` at ${x.shade}%${x.shade < 50 ? " (front doors at 50%)" : ""}` : ""}` : o.group.id === "wrap" ? `Wrap: ${n}${o.id === "colour" && x.colour ? `, ${x.colour.toLowerCase()}` : ""}` : o.name; };
+  const text = () => `Hi WAA, can I get a price on this?\n${car || VEHICLES[v]}\n${live().map((o) => "- " + label(o)).join("\n")}\nYour site says ${total} before tax.\nWhen could I bring it in?`;
+
+  function total_() {
+    const c = live(), now = Date.now() < OFFER.until, offer = now ? `<p class="offer">Until December 31, 15% comes back as a WAA gift card on eligible appointments.</p>` : ""; mini.classList.toggle("has", c.length > 0);
+    if (!c.length) { sum.innerHTML = `<p class="none">Tick a service to see a total.</p>${offer}`; mini.dispatchEvent(new Event("sync")); return; }
+    const p = c.map((o) => o.price(v)), lo = p.reduce((a, x) => a + x[0], 0), hi = p.reduce((a, x) => a + (x[1] ?? x[0]), 0), from = p.some((x) => x[1] === null), h = c.reduce((a, o) => a + o.h(v), 0), quoted = c.some((o) => !o.h(v) && o.id !== "wheels"), one = c.filter((o) => o.id !== "wheels"), sq = one.length === 1 ? one[0].sq(v) : null;
+    total = from ? `from ${$$$(lo)}` : span([lo, hi]); const names = c.map((o) => o.name).join(", ");
+    sum.innerHTML = `<div class="card"><p class="total">${total[0].toUpperCase() + total.slice(1)}</p><p class="what-for">${names}. ${h ? `About ${hrs(h).toLowerCase()} in the shop${quoted ? ", plus the quoted work" : ""}, b` : "B"}efore tax.</p><div class="form"><label for="ymm">Year, make and model</label><input id="ymm" type="text" maxlength="60" placeholder="2021 Civic Si" enterkeyhint="done"><a class="btn" data-sms>Text us this list</a><div class="ways"><a data-mail>Email it</a><button type="button" data-copy>Copy it</button><a href="${book(sq)}">Book on Square</a></div></div></div>${offer}`;
+    mini.firstElementChild.textContent = total[0].toUpperCase() + total.slice(1); const f = sum.querySelector("#ymm"), links = () => { const m = encodeURIComponent(text()); sum.querySelector("[data-sms]").href = `sms:${PHONE}?&body=${m}`; sum.querySelector("[data-mail]").href = `mailto:${EMAIL}?subject=${encodeURIComponent("Quote request")}&body=${m}`; }; f.value = car; links(); f.oninput = () => { car = f.value.trim(); links(); };
+    sum.querySelector("[data-copy]").onclick = async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text()); b.textContent = "Copied"; } catch { b.textContent = "Couldn't copy. Try email."; } setTimeout(() => (b.textContent = "Copy it"), 2000); };
+    mini.dispatchEvent(new Event("sync"));
+  }
   form.addEventListener("submit", (e) => e.preventDefault());
-  form.addEventListener("input", (e) => { const { name, value, checked } = e.target; s.last = null;
-    if (name === "v") s.v = value; else if (name === "age") s.used = value === "used"; else if (name === "shade") { s.shade = +value; s.last = "tint"; } else if (name === "car") s.car = value.trim();
-    else { const g = GROUPS.find((x) => x.id === name), cur = s.pick[name] || []; s.pick[name] = checked ? (g.multi ? [...cur, value] : [value]) : cur.filter((x) => x !== value); if (g.multi) s.pick[name] = s.pick[name].filter((x) => { const n = g.options.find((o) => o.id === x).needs; return !n || s.pick[name].includes(n); }); if (checked) s.last = name; }
-    draw(); });
-  form.addEventListener("click", (e) => { const b = e.target.closest(".swatch"); if (!b) return; s.colour = WRAPS[+b.dataset.w]; s.last = "wrap"; draw(); });
-  draw(); return s;
+  form.addEventListener("change", (e) => {
+    const t = e.target; if (t.name === "vehicle") { v = t.value; form.querySelectorAll(".drive label").forEach((l) => l.toggleAttribute("data-on", l.contains(t))); for (const id of [...pick]) if (!byId(id).price(v)) { pick.delete(id); if (id === "cnew") pick.add("cused"); } return paint(); }
+    const o = byId(t.name); if (!o) return; if (t.checked) { pick.add(o.id); for (const n of o.not || []) pick.delete(n); } else pick.delete(o.id); for (const id of [...pick]) { const n = byId(id).needs; if (n && !n.some((x) => pick.has(x))) pick.delete(id); } marks(); total_();
+  });
+  form.querySelector(".drive label")?.toggleAttribute("data-on", true); paint();
+  return { open: (id) => { open.add(id); paint(); }, refresh: total_ };
 }
-const css = ([r, g, b]) => `rgb(${[r, g, b].map((c) => Math.round(255 * Math.min(1, (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055) * 1.12))).join(" ")})`;
-export const swatches = (list) => list.map((w) => `<button class="swatch" type="button" data-w="${WRAPS.indexOf(w)}" style="--c:${css(w.col)}" aria-label="${w.name}" title="${w.name}" aria-pressed="false"></button>`).join("");
-export const mark = (box, w) => box.querySelectorAll(".swatch").forEach((b) => b.setAttribute("aria-pressed", WRAPS[+b.dataset.w] === w));

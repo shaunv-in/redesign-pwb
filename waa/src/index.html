@@ -6,183 +6,215 @@
 <title>Winnipeg Auto Aesthetics | Detailing, ceramic coating, film, tint and wraps</title>
 <meta name="description" content="Detailing, paint correction, ceramic coating, paint protection film, window tint and vinyl wraps at 251 McPhillips St, Winnipeg.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#111316">
+<meta name="theme-color" content="#131415">
 <link rel="icon" href="{{img/icon.png}}" type="image/png">
 <link rel="apple-touch-icon" href="{{img/icon.png}}">
-<link rel="preload" href="{{fonts/anybody.woff2}}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{fonts/radio.woff2}}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{car.bin}}" as="fetch" crossorigin>
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="{{fonts/barlow-600.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{fonts/barlow-400.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{fonts/barlow-500.woff2}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{img/hero-off.webp}}" as="image" type="image/webp" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" href="{{img/herow-off.webp}}" as="image" type="image/webp" media="(min-width:900px)" fetchpriority="high">
+<script>document.documentElement.classList.add('js');setTimeout(function(){var h=document.querySelector('.hero');if(h)h.classList.add('lit')},6500)</script>
 <style>/*CSS*/</style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to the work</a>
-<div id="stage" aria-hidden="true"><canvas id="bay"></canvas></div>
+<a class="skip" href="#detailing">Skip to services</a>
 
 <header class="bar">
-  <a class="mark" href="#top"><img src="{{img/logo.webp}}" width="420" height="179" alt="Winnipeg Auto Aesthetics"></a>
-  <nav class="links" aria-label="Main">
-    <a href="#work">Work</a><a href="#straight">Straight talk</a><a href="#price">Price it</a><a href="#visit">Visit</a>
-  </nav>
-  <a class="btn" href="https://book.squareup.com/appointments/2qn3uzykgtm9n7/location/LJ41JH0RY7SPH/services"><span>Book now</span></a>
-  <button class="cells" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
-    <svg viewBox="-28 -20 56 40" aria-hidden="true"><path data-i="0" d="M-5-8.66-10 0h-10l-5-8.66 5-8.66h10z"/><path data-i="1" d="M-5 8.66-10 17.32h-10L-25 8.66l5-8.66h10z"/><path data-i="2" d="M10 0 5 8.66H-5L-10 0l5-8.66H5z"/><path data-i="3" d="M25-8.66 20 0H10L5-8.66l5-8.66h10z"/><path data-i="4" d="M25 8.66 20 17.32H10L5 8.66 10 0h10z"/></svg>
-  </button>
+  <a class="mark" href="#top" aria-label="Winnipeg Auto Aesthetics, back to top">{{logo}}<span>Winnipeg <br>Auto Aesthetics</span></a>
+  <nav class="links" aria-label="Main"><a href="#detailing">Services</a><a href="#work">Work</a><a href="#prices">Prices</a><a href="#visit">Visit</a></nav>
+  <a class="call" href="tel:+12042974303">(204) 297-4303</a>
+  <a class="btn" href="{{book}}">Book now</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">{{icon:list}}{{icon:x}}</button>
 </header>
 
-<nav id="menu" class="sheet" aria-label="Sections" hidden>
-  <ul class="sheet-main"><li><a href="#detailing">Detailing</a></li><li><a href="#ceramic">Ceramic coating</a></li><li><a href="#film">Paint protection film</a></li><li><a href="#tint">Window tint</a></li><li><a href="#wrap">Vinyl wraps</a></li></ul>
-  <ul class="sheet-more"><li><a href="#work">Work</a></li><li><a href="#straight">Straight talk</a></li><li><a href="#price">Price it</a></li><li><a href="#visit">Visit</a></li><li><a href="tel:+12042974303">(204) 297-4303</a></li></ul>
-</nav>
+<div id="menu" class="sheet" hidden>
+  <nav aria-label="Sections"><a href="#detailing">Detailing</a><a href="#correction">Paint correction</a><a href="#ceramic">Ceramic coating</a><a href="#film">Protection film</a><a href="#tint">Window tint</a><a href="#wraps">Wraps</a><a href="#work">Recent work</a><a href="#prices">Prices</a><a href="#visit">Visit</a>
+  <p><a href="tel:+12042974303">(204) 297-4303</a><br>251 McPhillips St, every day 8 to 7</p></nav>
+</div>
 
 <main>
-<section class="beat hero" id="top" data-beat="hero" aria-labelledby="h-top">
-  <div class="pane"><div class="copy">
-    <h1 id="h-top">Winnipeg did this. <span>We undo it.</span></h1>
-    <p>Detailing, paint correction, ceramic coating, film, tint and wraps. One shop, at 251 McPhillips.</p>
-    <div class="acts"><a class="btn" href="https://book.squareup.com/appointments/2qn3uzykgtm9n7/location/LJ41JH0RY7SPH/services"><span>Book now</span></a><a class="btn line" href="#price"><span>Price it</span></a></div>
-  </div><p class="hint" id="hint">Go on, wipe it.</p></div>
+<section class="hero" id="top" aria-labelledby="h-top">
+  <div class="shop">
+    <picture class="off"><source media="(min-width:900px)" srcset="{{img/herow-off.webp}}"><img src="{{img/hero-off.webp}}" width="1284" height="1440" alt="" fetchpriority="high"></picture>
+    <picture class="led" aria-hidden="true"><source media="(min-width:900px)" srcset="{{img/herow-1440.webp}} 1440w, {{img/herow-2270.webp}} 2270w" sizes="max(100vw, 169svh)"><img src="{{img/hero-860.webp}}" srcset="{{img/hero-860.webp}} 860w, {{img/hero-1284.webp}} 1284w" sizes="100vw" width="1284" height="1440" alt=""></picture>
+    <picture class="on"><source media="(min-width:900px)" srcset="{{img/herow-1440.webp}} 1440w, {{img/herow-2270.webp}} 2270w" sizes="max(100vw, 169svh)"><img src="{{img/hero-860.webp}}" srcset="{{img/hero-860.webp}} 860w, {{img/hero-1284.webp}} 1284w" sizes="100vw" width="1284" height="1440" alt="Dark grey Porsche 911 in the shop, the wall light reflected in its rear glass"></picture>
+  </div>
+  <div class="hero-copy">
+    <h1 id="h-top">Winnipeg is hard on cars. We aren't.</h1>
+    <p>Detailing, paint correction, ceramic coating, film, tint and wraps, all in one shop at 251 McPhillips Street.</p>
+    <div class="acts"><a class="btn" href="{{book}}">Book now</a><a class="btn line" href="#prices">See prices</a></div>
+  </div>
 </section>
 
-<section class="beat" id="detailing" data-beat="wash" aria-labelledby="h-wash">
-  <div class="pane"><div class="copy">
+<section class="split flip" id="detailing" aria-labelledby="h-wash">
+  <figure class="media">
+    <div class="cmp" id="ram" data-label="Drag between before and after the wash">
+      <img src="{{img/ram-clean-700.webp}}" srcset="{{img/ram-clean-440.webp}} 660w, {{img/ram-clean-700.webp}} 1050w" sizes="(min-width:900px) 720px, 100vw" width="1050" height="700" loading="lazy" decoding="async" alt="Black RAM pickup in the shop after detailing, paint glossy">
+      <img class="b" src="{{img/ram-dirty-700.webp}}" srcset="{{img/ram-dirty-440.webp}} 660w, {{img/ram-dirty-700.webp}} 1050w" sizes="(min-width:900px) 720px, 100vw" width="1050" height="700" loading="lazy" decoding="async" alt="The same truck in the same spot before, covered in dried road grime">
+    </div>
+    <figcaption class="ends"><span>Before</span><span>After</span></figcaption>
+  </figure>
+  <div class="text">
     <h2 id="h-wash">Everything that isn't your car comes off.</h2>
-    <p>Road film, iron, tar, old wax. It all goes before anything else touches the paint, because sealing dirt in isn't detailing.</p>
+    <p>Road film, iron, tar and old wax all go before anything else touches the paint. Sealing dirt in isn't detailing.</p>
     <ul class="rates">
-      <li><b>Wash, decontaminate, seal</b><span>2 hours</span><em>from $120</em></li>
-      <li><b>Full interior</b><span>3 hours</span><em>$185 to $285</em></li>
-      <li><b>Full package, inside and out</b><span>4 hours. Trucks and 7-seaters, 4.5 hours and $355</span><em>$318</em></li>
+      <li><span>Wash and seal<small>2 hours</small></span><b>$120 to $200</b></li>
+      <li><span>Full interior<small>3 hours</small></span><b>$185 to $285</b></li>
+      <li><span>Full package, inside and out<small>4 hours</small></span><b>$318</b></li>
     </ul>
-    <a class="btn line" href="https://book.squareup.com/appointments/2qn3uzykgtm9n7/location/LJ41JH0RY7SPH/services/OMGKDVXGPWWPZ4OUBPTA755Z"><span>Book detailing</span></a>
-  </div></div>
+    <a class="btn line" href="{{book:OMGKDVXGPWWPZ4OUBPTA755Z}}">Book detailing</a>
+  </div>
 </section>
 
-<section class="beat" id="correction" data-beat="swirl" aria-labelledby="h-swirl">
-  <div class="pane"><div class="copy">
+<section class="split tall" id="correction" aria-labelledby="h-swirl">
+  <figure class="media">
+    <div class="cmp" id="swirl" data-label="Drag between before and after paint correction">
+      <img src="{{img/swirl-after-1097.webp}}" srcset="{{img/swirl-after-720.webp}} 720w, {{img/swirl-after-1097.webp}} 1097w" sizes="(min-width:900px) 520px, 100vw" width="1097" height="1461" loading="lazy" decoding="async" alt="The same door after correction, reflecting the shop and the light like a mirror">
+      <img class="b" src="{{img/swirl-before-1097.webp}}" srcset="{{img/swirl-before-720.webp}} 720w, {{img/swirl-before-1097.webp}} 1097w" sizes="(min-width:900px) 520px, 100vw" width="1097" height="1461" loading="lazy" decoding="async" alt="Car door under a work light before correction, covered in circular scratches">
+    </div>
+    <figcaption class="ends"><span>Before</span><span>After</span></figcaption>
+  </figure>
+  <div class="text">
     <h2 id="h-swirl">Car washes did these.</h2>
-    <p>Swirl marks are thousands of fine scratches, and they only show when light hits them. Machine polishing levels them out. Some go too deep to chase safely. If yours do, you'll hear it before we start.</p>
-    <ul class="rates"><li><b>Paint correction</b><span>about 6 hours</span><em>$450 to $1,200</em></li></ul>
-    <a class="btn line" href="https://book.squareup.com/appointments/2qn3uzykgtm9n7/location/LJ41JH0RY7SPH/services/CRIWHPNDHLNVBL63DSNHNIAW"><span>Book correction</span></a>
-  </div></div>
+    <p>Swirl marks are thousands of fine scratches, and they show up when light hits them. We machine polish them out. If one is too deep to take out safely, you'll hear it before we start.</p>
+    <ul class="rates"><li><span>Paint correction<small>About 6 hours, quoted once we've seen the paint</small></span><b>$450 to $1,200</b></li></ul>
+    <a class="btn line" href="{{book:CRIWHPNDHLNVBL63DSNHNIAW}}">Book correction</a>
+  </div>
 </section>
 
-<section class="beat read" data-beat="read"><div class="pane"><p class="motto">The real victory is in the process.</p></div></section>
-
-<section class="beat" id="ceramic" data-beat="coat" aria-labelledby="h-coat">
-  <div class="pane"><div class="copy">
+<section class="edge" id="ceramic" aria-labelledby="h-coat">
+  <figure class="media">
+    <div class="hood" id="hood"><img src="{{img/hood.webp}}" width="1080" height="1920" loading="lazy" decoding="async" alt="Clouds and blue sky reflected in the hood of a dark grey Porsche"></div>
+    <figcaption class="live">Tap the hood to pour more water.</figcaption>
+  </figure>
+  <div class="text">
     <h2 id="h-coat">Water stops hanging around.</h2>
-    <p>With a ceramic coating, dirt struggles to hold on. The car washes faster and keeps its gloss. Paint, trim and glass are all covered, with a <span class="nb">5-year</span> warranty.</p>
+    <p>With a ceramic coating, water and dirt struggle to hold on. The car washes faster and keeps its gloss. Paint, trim and glass are covered, with a <span class="nb">5-year</span> warranty.</p>
     <ul class="rates">
-      <li><b>New car or small SUV</b><span>7 hours</span><em>$750</em></li>
-      <li><b>New truck, large SUV or van</b><span>9 hours</span><em>$950</em></li>
-      <li><b>Used car or small SUV</b><span>8 hours</span><em>$850 to $1,000</em></li>
-      <li><b>Used truck, large SUV or van</b><span>10 hours</span><em>from $1,200</em></li>
+      <li><span>New car or small SUV<small>7 hours</small></span><b>$750</b></li>
+      <li><span>New truck or large SUV<small>9 hours</small></span><b>$950</b></li>
+      <li><span>Used car or small SUV<small>8 hours</small></span><b>$850 to $1,000</b></li>
+      <li><span>Used truck or large SUV<small>10 hours</small></span><b>from $1,200</b></li>
     </ul>
-    <a class="btn line" href="https://book.squareup.com/appointments/2qn3uzykgtm9n7/location/LJ41JH0RY7SPH/services/DWW4RQ4VKPJVOZUN55XVRZCX"><span>Book ceramic</span></a>
-  </div></div>
+    <a class="btn line" href="{{book:DWW4RQ4VKPJVOZUN55XVRZCX}}">Book ceramic</a>
+  </div>
 </section>
 
-<section class="beat" id="film" data-beat="film" aria-labelledby="h-film">
-  <div class="pane"><div class="copy">
+<section class="band" id="film" aria-labelledby="h-film">
+  <img class="wide" src="{{img/silverado-1024.webp}}" srcset="{{img/silverado-640.webp}} 826w, {{img/silverado-1024.webp}} 1320w" sizes="(min-width:1240px) 1240px, 100vw" width="1320" height="1024" loading="lazy" decoding="async" alt="Clear film being laid over the hood of a red Chevrolet Silverado">
+  <div class="text">
     <h2 id="h-film">Let the gravel hit something else.</h2>
-    <p>A coating can't stop a stone. Film can. It's a clear layer over the panels that take the beating, and light scratches heal themselves. <span class="live">Drag across the hood and watch.</span> <span class="nb">8-year</span> warranty.</p>
+    <p>A coating can't stop a stone. Film can. It's a clear layer over the panels that take the beating, and light scratches heal on their own. <span class="nb">8-year</span> warranty.</p>
+  </div>
+  <div class="side">
     <ul class="rates">
-      <li><b>Full front end</b><span>16 hours</span><em>$2,100</em></li>
-      <li><b>Whole vehicle</b><span>quoted</span><em>from $5,200</em></li>
-      <li><b>Smoked headlight film</b><span>tinted and protected</span><em>$200</em></li>
+      <li><span>Full front end<small>16 hours</small></span><b>$2,100</b></li>
+      <li><span>Whole vehicle<small>Quoted</small></span><b>from $5,200</b></li>
+      <li><span>Smoked headlights<small>Tinted and protected</small></span><b>$200</b></li>
     </ul>
-    <a class="btn line" href="https://book.squareup.com/appointments/2qn3uzykgtm9n7/location/LJ41JH0RY7SPH/services/ATN2RDBE75CDT73LPEXBI4SK"><span>Book film</span></a>
-  </div></div>
+    <a class="btn line" href="{{book:ATN2RDBE75CDT73LPEXBI4SK}}">Book film</a>
+  </div>
 </section>
 
-<section class="beat" id="tint" data-beat="tint" aria-labelledby="h-tint">
-  <div class="pane"><div class="copy">
-    <h2 id="h-tint">Tint doesn't have to look like tint.</h2>
-    <p>Ceramic film cuts heat, glare and UV even in the light shades. Lifetime warranty.</p>
-    <div class="vlt"><label for="vlt">Light let through: <output id="vlt-out" for="vlt">35%</output></label><input id="vlt" type="range" min="0" max="3" step="1" value="1" aria-describedby="vlt-note"><div class="ticks" aria-hidden="true"><i>50%</i><i>35%</i><i>20%</i><i>5%</i></div><p id="vlt-note" class="small">Front doors stay at 50%. That's the Manitoba limit.</p></div>
+<section class="demo" id="tint" aria-labelledby="h-tint">
+  <div class="text">
+    <h2 id="h-tint">Pick your shade.</h2>
+    <p>Ceramic film cuts heat, glare and UV, even in the light shades. Lifetime warranty.</p>
+  </div>
+  <div class="suv">
+    <img src="{{img/suv-1536.webp}}" srcset="{{img/suv-900.webp}} 900w, {{img/suv-1536.webp}} 1536w" sizes="(min-width:1240px) 1240px, (min-width:900px) 100vw, 150vw" width="1536" height="1024" loading="lazy" decoding="async" alt="White SUV side-on in the shop, seats and wall light visible through its clear windows">
+    <img class="glass front" src="{{img/tint-front.webp}}" width="1536" height="1024" loading="lazy" decoding="async" alt=""><img class="glass back" src="{{img/tint-back.webp}}" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+  </div>
+  <div class="shade">
+    <label for="vlt">Light let through</label>
+    <input id="vlt" type="range" min="0" max="4" step="0.02" value="3" aria-describedby="vlt-out">
+    <div class="stops" role="group" aria-label="Jump to a shade"><button type="button" data-s="0">No tint</button><button type="button" data-s="1">50%</button><button type="button" data-s="2">35%</button><button type="button" data-s="3">20%</button><button type="button" data-s="4">5%</button></div>
+    <p id="vlt-out" class="says" aria-live="polite"></p>
+  </div>
+  <div class="side">
     <ul class="rates">
-      <li><b>Two front windows</b><span>1 hour</span><em>$130</em></li>
-      <li><b>Sides and rear</b><span>3.5 hours</span><em>$355</em></li>
+      <li><span>Two front windows<small>1 hour</small></span><b>$130</b></li>
+      <li><span>All sides and rear<small>3.5 hours</small></span><b>$355</b></li>
     </ul>
-    <a class="btn line" href="https://book.squareup.com/appointments/2qn3uzykgtm9n7/location/LJ41JH0RY7SPH/services/QX44KSL7NJHI66OJUFRCHDQQ"><span>Book tint</span></a>
-  </div></div>
+    <a class="btn line" href="{{book:QX44KSL7NJHI66OJUFRCHDQQ}}">Book tint</a>
+  </div>
 </section>
 
-<section class="beat" id="wrap" data-beat="wrap" aria-labelledby="h-wrap">
-  <div class="pane"><div class="copy">
+<section class="split flip wraps" id="wraps" aria-labelledby="h-wrap">
+  <figure class="media">
+    <div class="car" id="car"><img src="{{img/wrap-base-1284.webp}}" srcset="{{img/wrap-base-820.webp}} 820w, {{img/wrap-base-1284.webp}} 1284w" sizes="(min-width:900px) 680px, 100vw" width="1284" height="1284" loading="lazy" decoding="async" alt="Honda Accord Euro R in the shop with a black hood, the wall light reflected in it"></div>
+    <figcaption>This Accord came in for its hood and roof. The body colours are previews.</figcaption>
+  </figure>
+  <div class="text">
     <h2 id="h-wrap">Same car. New colour.</h2>
     <p>A full change, or just the parts that bug you.</p>
-    <div class="swatches" role="group" aria-label="Try a colour"></div>
+    <div class="live"><div class="swatches" id="swatches" role="group" aria-label="Try a colour"></div><p class="says" id="colour" aria-live="polite">Silver, as it came in</p></div>
     <ul class="rates">
-      <li><b>Full wrap, sedan</b><span>SUVs and trucks from $4,000</span><em>from $3,500</em></li>
-      <li><b>Roof</b><span>starting price</span><em>$400</em></li>
-      <li><b>Chrome delete</b><span>starting price</span><em>$350</em></li>
+      <li><span>Full wrap, sedan<small>SUVs and trucks from $4,000</small></span><b>from $3,500</b></li>
+      <li><span>Roof</span><b>from $400</b></li>
+      <li><span>Hood</span><b>from $350</b></li>
+      <li><span>Chrome delete</span><b>from $350</b></li>
     </ul>
-    <a class="btn line" href="#price"><span>Price a wrap</span></a>
-  </div></div>
+    <a class="btn line" href="#prices" data-open="wrap">Price a wrap</a>
+  </div>
 </section>
 
-<div class="solid" id="after">
-<section class="real" id="work" aria-labelledby="h-real">
-  <h2 id="h-real">That was 3D. <span>This one's real.</span></h2>
-  <figure class="truck">
-    <div class="wipe" id="truck"><img src="{{img/ram-clean-700.webp}}" srcset="{{img/ram-clean-440.webp}} 660w, {{img/ram-clean-700.webp}} 1050w" sizes="(min-width:1100px) 1050px, 100vw" width="1050" height="700" loading="lazy" decoding="async" alt="Black RAM Rebel in the shop after detailing, gloss black under the hexagon light"><img class="dirty" src="{{img/ram-dirty-700.webp}}" srcset="{{img/ram-dirty-440.webp}} 660w, {{img/ram-dirty-700.webp}} 1050w" sizes="(min-width:1100px) 1050px, 100vw" width="1050" height="700" loading="lazy" decoding="async" alt="The same truck in the same spot before, caked in road grime"></div>
-    <figcaption><span>A RAM Rebel, same bay, same light. Drag to wash it.</span><button class="btn line" type="button" id="truck-reset" hidden><span>Dirty it again</span></button></figcaption>
-  </figure>
-</section>
-
-<section class="jobs" aria-labelledby="h-jobs">
-  <h2 id="h-jobs">Recent cars, and what we did to them.</h2>
+<section class="jobs" id="work" aria-labelledby="h-jobs">
+  <div class="head"><h2 id="h-jobs">Recent cars, and what we did to them.</h2><div class="arrows live"><button type="button" aria-label="Previous cars">{{icon:left}}</button><button type="button" aria-label="More cars">{{icon:right}}</button></div></div>
   <ul class="reel" tabindex="0" aria-label="Recent work, scrollable">
-    <li><video muted loop playsinline preload="none" poster="{{img/crest.webp}}" width="720" height="900" data-src="{{img/crest.mp4}}" aria-label="The shop's hexagon light sliding across a corrected Porsche hood"></video><p><b>1999 Porsche 911 Carrera</b>Paint correction and ceramic coating, after 27 years of wear.</p></li>
-    <li><img src="{{img/porsche-640.webp}}" srcset="{{img/porsche-640.webp}} 480w, {{img/porsche-1280.webp}} 960w" sizes="(min-width:900px) 420px, 70vw" width="960" height="1280" loading="lazy" decoding="async" alt="Dark grey Porsche 911 from behind, five-hexagon wall light reflected along its roof"><p><b>The same 911</b>Look at the roof.</p></li>
-    <li><img src="{{img/accord-640.webp}}" srcset="{{img/accord-640.webp}} 572w, {{img/accord-1280.webp}} 1144w" sizes="(min-width:900px) 500px, 80vw" width="1144" height="1280" loading="lazy" decoding="async" alt="Silver Honda Accord Euro R with a carbon fibre hood wrap reflecting the hexagon light"><p><b>Honda Accord Euro R</b>Carbon hood wrap, gloss black roof wrap, windshield banner.</p></li>
-    <li><img src="{{img/tesla-640.webp}}" srcset="{{img/tesla-640.webp}} 540w, {{img/tesla-1009.webp}} 852w" sizes="(min-width:900px) 470px, 75vw" width="852" height="1009" loading="lazy" decoding="async" alt="Two installers laying clear film over the hood of a grey Tesla Model Y"><p><b>2026 Tesla Model Y</b>Partial front-end paint protection film.</p></li>
-    <li><img src="{{img/tahoe-640.webp}}" srcset="{{img/tahoe-640.webp}} 514w, {{img/tahoe-1280.webp}} 1028w" sizes="(min-width:900px) 450px, 72vw" width="1028" height="1280" loading="lazy" decoding="async" alt="Technician wiping ceramic coating into the fender of a black Chevrolet Tahoe"><p><b>Chevrolet Tahoe</b>Ceramic coating, going on by hand.</p></li>
-    <li><img src="{{img/silverado-640.webp}}" srcset="{{img/silverado-640.webp}} 826w, {{img/silverado-1024.webp}} 1320w" sizes="(min-width:900px) 720px, 90vw" width="1320" height="1024" loading="lazy" decoding="async" alt="Clear film being squeegeed onto the hood of a red Chevrolet Silverado"><p><b>Chevrolet Silverado</b>Film on the hood, mid-squeegee.</p></li>
-    <li><img src="{{img/tundra-640.webp}}" srcset="{{img/tundra-640.webp}} 512w, {{img/tundra-980.webp}} 784w" sizes="(min-width:900px) 450px, 72vw" width="784" height="980" loading="lazy" decoding="async" alt="Technician coating the door of a matte black Toyota Tundra"><p><b>Toyota Tundra</b>Matte ceramic coating, 20% tint, full interior.</p></li>
-    <li><img src="{{img/bmw-640.webp}}" srcset="{{img/bmw-640.webp}} 640w, {{img/bmw-1280.webp}} 1280w" sizes="(min-width:900px) 560px, 85vw" width="1280" height="1280" loading="lazy" decoding="async" alt="Blue BMW 3 Series covered in wash foam"><p><b>BMW 3 Series</b>Wrap removal, then a full package detail.</p></li>
+    <li><img src="{{img/porsche-640.webp}}" srcset="{{img/porsche-640.webp}} 480w, {{img/porsche-1280.webp}} 960w" sizes="(min-width:900px) 375px, 70vw" width="960" height="1280" loading="lazy" decoding="async" alt="Dark grey Porsche 911 from behind with the wall light reflected along its roof"><p><b>1999 Porsche 911 Carrera</b>Paint correction and ceramic coating, after 27 years of wear.</p></li>
+    <li><video muted loop playsinline preload="none" poster="{{img/crest.webp}}" width="720" height="900" data-src="{{img/crest.mp4}}" aria-label="Shop light sliding across the corrected hood of the same Porsche"></video><p><b>The same 911</b>The light stays sharp all the way across. That's the point.</p></li>
+    <li><img src="{{img/accord-640.webp}}" srcset="{{img/accord-640.webp}} 572w, {{img/accord-1280.webp}} 1144w" sizes="(min-width:900px) 447px, 80vw" width="1144" height="1280" loading="lazy" decoding="async" alt="Silver Honda Accord Euro R with a carbon fibre hood wrap"><p><b>Honda Accord Euro R</b>Carbon hood wrap, gloss black roof wrap, windshield banner.</p></li>
+    <li><img src="{{img/tesla-640.webp}}" srcset="{{img/tesla-640.webp}} 540w, {{img/tesla-1009.webp}} 852w" sizes="(min-width:900px) 422px, 75vw" width="852" height="1009" loading="lazy" decoding="async" alt="Two installers laying clear film over the hood of a grey Tesla Model Y"><p><b>2026 Tesla Model Y</b>Partial front-end paint protection film.</p></li>
+    <li><img src="{{img/tahoe-640.webp}}" srcset="{{img/tahoe-640.webp}} 514w, {{img/tahoe-1280.webp}} 1028w" sizes="(min-width:900px) 402px, 72vw" width="1028" height="1280" loading="lazy" decoding="async" alt="Technician wiping ceramic coating into the fender of a black Chevrolet Tahoe"><p><b>Chevrolet Tahoe</b>Ceramic coating, going on by hand.</p></li>
+    <li><img src="{{img/bmw-640.webp}}" srcset="{{img/bmw-640.webp}} 640w, {{img/bmw-1280.webp}} 1280w" sizes="(min-width:900px) 500px, 85vw" width="1280" height="1280" loading="lazy" decoding="async" alt="Blue BMW 3 Series covered in wash foam"><p><b>BMW 3 Series</b>Wrap removal, then a full package detail.</p></li>
+    <li><img src="{{img/tundra-640.webp}}" srcset="{{img/tundra-640.webp}} 512w, {{img/tundra-980.webp}} 784w" sizes="(min-width:900px) 400px, 72vw" width="784" height="980" loading="lazy" decoding="async" alt="Technician coating the door of a matte black Toyota Tundra"><p><b>Toyota Tundra</b>Matte ceramic coating, 20% tint, full interior.</p></li>
   </ul>
   <p class="more"><a href="https://www.instagram.com/winnipegautoaesthetics/">More on Instagram</a></p>
 </section>
 
 <section class="nsx" aria-labelledby="h-nsx">
-  <img class="nsx-car" src="{{img/nsx-800.webp}}" srcset="{{img/nsx-800.webp}} 676w, {{img/nsx-1600.webp}} 1350w" sizes="(min-width:900px) 58vw, 100vw" width="1350" height="1600" loading="lazy" decoding="async" alt="Black Acura NSX at the shop's Driven show booth, ceiling lights mirrored in the hood">
-  <div class="nsx-copy"><h2 id="h-nsx">30+ hours. Seven stages. One ribbon.</h2>
-    <p>This Acura NSX took Best in Class at Driven Winnipeg in 2025. First it got more than thirty hours of paint correction, in seven stages. Then graphene ceramic on the paint, coated wheels, ceramic tint and a full interior.</p>
-    <img class="nsx-ribbon" src="{{img/ribbon-700.webp}}" srcset="{{img/ribbon-700.webp}} 700w, {{img/ribbon-1400.webp}} 1400w" sizes="(min-width:900px) 26vw, 60vw" width="1400" height="1400" loading="lazy" decoding="async" alt="The NSX behind a red Driven Winnipeg Best in Class ribbon"></div>
-</section>
-
-<section class="straight" id="straight" aria-labelledby="h-straight">
-  <h2 id="h-straight">Did your detailer lie to you?</h2>
-  <p class="lead">Four things people get told about ceramic coating, and what's actually true.</p>
-  <dl class="myths">
-    <div><dt><s>It makes your car scratch-proof.</s></dt><dd>It doesn't. You get some scratch resistance. If you want armour, that's film.</dd></div>
-    <div><dt><s>You'll never have to wash it again.</s></dt><dd>You will. It'll just be quicker, because dirt has a harder time sticking.</dd></div>
-    <div><dt><s>They're all basically the same.</s></dt><dd>They aren't. Ask what brand it is, look up the reviews, and find out what the warranty covers.</dd></div>
-    <div><dt><s>Anyone can put one on.</s></dt><dd>Sort of. There are consumer kits out there. You can cut your own hair, too.</dd></div>
-  </dl>
-  <p class="small"><a href="https://www.instagram.com/winnipegautoaesthetics/reel/DPZgQFKicLt/">Watch our reel on this</a></p>
-</section>
-</div>
-
-<section class="beat price" id="price" data-beat="price" aria-labelledby="h-price">
-  <p class="turn live">Drag to turn the car.</p>
-  <div class="desk">
-    <h2 id="h-price">Price it yourself.</h2>
-    <p>Our posted prices, before tax. <span class="live">Every service you add turns on a light.</span></p>
-    <form id="quote" autocomplete="off"></form>
-    <div class="fine" id="fine"></div>
-    <div class="sum" id="sum" aria-live="polite"></div>
+  <img class="nsx-car" src="{{img/nsx-800.webp}}" srcset="{{img/nsx-800.webp}} 676w, {{img/nsx-1600.webp}} 1350w" sizes="(min-width:900px) 640px, 100vw" width="1350" height="1600" loading="lazy" decoding="async" alt="Black Acura NSX at the shop's show booth, ceiling lights mirrored in the hood">
+  <div class="text">
+    <h2 id="h-nsx">30+ hours. Seven stages. One ribbon.</h2>
+    <p>This Acura NSX took Best in Class at Driven Winnipeg in 2025. It got more than thirty hours of paint correction in seven stages, then graphene ceramic on the paint, coated wheels, ceramic tint and a full interior.</p>
   </div>
+  <img class="nsx-ribbon" src="{{img/ribbon-700.webp}}" srcset="{{img/ribbon-700.webp}} 700w, {{img/ribbon-1400.webp}} 1400w" sizes="(min-width:900px) 380px, 60vw" width="1400" height="1400" loading="lazy" decoding="async" alt="The NSX behind a red Best in Class ribbon from Driven Winnipeg">
 </section>
 
-<div class="solid" id="after2">
+<section class="truth" id="truth" aria-labelledby="h-truth">
+  <div class="text">
+    <h2 id="h-truth">Did your detailer lie to you?</h2>
+    <p>Four things people get told about ceramic coating, and what's actually true.</p>
+    <p class="more"><a href="https://www.instagram.com/winnipegautoaesthetics/reel/DPZgQFKicLt/">Watch our reel on this</a></p>
+  </div>
+  <dl>
+    <div><dt>“It makes your car scratch-proof.”</dt><dd>It doesn't. You get some scratch resistance. If you want armour, that's film.</dd></div>
+    <div><dt>“You'll never have to wash it again.”</dt><dd>You will. It'll just be quicker, because dirt has a harder time sticking.</dd></div>
+    <div><dt>“They're all basically the same.”</dt><dd>They aren't. Ask what brand it is, look up the reviews, and find out what the warranty covers.</dd></div>
+    <div><dt>“Anyone can put one on.”</dt><dd>Sort of. There are consumer kits out there. You can cut your own hair, too.</dd></div>
+  </dl>
+</section>
+
+<section class="prices" id="prices" aria-labelledby="h-prices">
+  <div class="text">
+    <h2 id="h-prices">What it costs.</h2>
+    <p>The shop's posted prices, before tax. <span class="live">Tell us what you drive, tick what you want, and send us the list.</span></p>
+  </div>
+  <form id="quote" autocomplete="off">
+    <fieldset class="drive live"><legend>What do you drive?</legend>{{vehicles}}</fieldset>
+    <div class="list" id="list">{{prices}}</div>
+    <div class="sum" id="sum" aria-live="polite"></div>
+  </form>
+  <noscript><p class="text">Book any of these <a href="{{book}}">online</a>, or call <a href="tel:+12042974303">(204) 297-4303</a>.</p></noscript>
+</section>
+
 <section class="aj" aria-labelledby="h-aj">
-  <img src="{{img/portrait-760.webp}}" srcset="{{img/portrait-760.webp}} 694w, {{img/portrait-1408.webp}} 1284w" sizes="(min-width:900px) 42vw, 100vw" width="1284" height="1408" loading="lazy" decoding="async" alt="Standing between a black Jeep pickup and a blue Land Rover Defender in a bright garage">
-  <div class="aj-copy">
+  <img src="{{img/portrait-760.webp}}" srcset="{{img/portrait-760.webp}} 694w, {{img/portrait-1408.webp}} 1284w" sizes="(min-width:900px) 560px, 100vw" width="1284" height="1408" loading="lazy" decoding="async" alt="Standing between a black Jeep pickup and a blue Land Rover Defender in a bright garage">
+  <div class="text">
     <h2 id="h-aj">AJ Cabanlong's shop.</h2>
-    <p class="lead">It started with liking cars. More than seven years later it's a full shop on McPhillips, and people trust it with theirs.</p>
+    <p>It started with liking cars. More than seven years later it's a full shop on McPhillips, and people trust it with theirs.</p>
     <dl class="rules">
       <div><dt>Integrity</dt><dd>If a scratch is too deep to take out safely, you'll know before the work starts.</dd></div>
       <div><dt>Care</dt><dd>Every vehicle gets the same respect. We've put ceramic tint on a backhoe.</dd></div>
@@ -199,25 +231,28 @@
     <blockquote><p>“Clean lines, no bubbles, done fast.”</p><cite>Isaac Ilag</cite></blockquote>
     <blockquote><p>“Professional, very accommodating”</p><cite>Ami Groove</cite></blockquote>
   </div>
-  <p class="more"><a href="https://www.google.com/maps/place/Winnipeg+Auto+Aesthetics+inc./@49.91223,-97.17033,17z/data=!4m8!3m7!1s0x4e339f102dc1196d:0x7430d0fcfb32c017!8m2!3d49.91223!4d-97.17033!9m1!1b1!16s%2Fg%2F11srfxbssy">Read all of them on Google</a></p>
+  <p class="more"><a href="https://www.google.com/maps/place/Winnipeg+Auto+Aesthetics+inc./@49.91223,-97.17033,17z/data=!4m8!3m7!1s0x4e339f102dc1196d:0x7430d0fcfb32c017!8m2!3d49.91223!4d-97.17033!9m1!1b1!16s%2Fg%2F11srfxbssy">Read them on Google</a></p>
 </section>
-</div>
 
-<section class="beat out" id="visit" data-beat="out" aria-labelledby="h-out">
-  <div class="pane"><div class="copy">
+<section class="out" id="visit" aria-labelledby="h-out">
+  <div class="drive-out" id="drive">
+    <picture><source media="(min-width:900px)" srcset="{{img/drive-wide-last.webp}}" width="1920" height="1080"><img src="{{img/drive-tall-last.webp}}" width="1080" height="1350" loading="lazy" decoding="async" alt="The Porsche pulling out of the shop's bay door into daylight"></picture>
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-tall="{{img/drive-tall.mp4}}" data-wide="{{img/drive-wide.mp4}}" data-tall-poster="{{img/drive-tall-first.webp}}" data-wide-poster="{{img/drive-wide-first.webp}}"></video>
+  </div>
+  <div class="sign">
     <h2 id="h-out">Now go drive it.</h2>
     <address>
-      <p><a href="https://www.google.com/maps/search/?api=1&query=Winnipeg+Auto+Aesthetics+251+McPhillips+St">251 McPhillips St, Winnipeg</a><br>Every day, 8 to 7</p>
-      <p><a href="tel:+12042974303">(204) 297-4303</a><br><a href="mailto:winnipegautoaesthetics@gmail.com">winnipegautoaesthetics@gmail.com</a></p>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=Winnipeg+Auto+Aesthetics+251+McPhillips+St">251 McPhillips St, Winnipeg</a><span>Open every day, 8 to 7</span></p>
+      <p><a href="tel:+12042974303">(204) 297-4303</a><a href="mailto:winnipegautoaesthetics@gmail.com">winnipegautoaesthetics@gmail.com</a></p>
     </address>
-    <div class="acts"><a class="btn" href="https://book.squareup.com/appointments/2qn3uzykgtm9n7/location/LJ41JH0RY7SPH/services"><span>Book now</span></a><a class="btn line" href="sms:+12042974303"><span>Text us</span></a></div>
-  </div></div>
+    <div class="acts"><a class="btn" href="{{book}}">Book now</a><a class="btn line" href="sms:+12042974303">Text us</a></div>
+  </div>
 </section>
 </main>
 
 <footer>
   <p>© 2026 Winnipeg Auto Aesthetics. Prices as posted in December 2026, before tax.</p>
-  <p>Concept redesign by Shaun Vincent. The shop's current site is <a href="https://www.winnipegautoaesthetics.ca/">winnipegautoaesthetics.ca</a>. 3D car adapted from <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Eric Chadwick, DGG, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <p>Concept redesign by Shaun Vincent. The shop's current site is <a href="https://www.winnipegautoaesthetics.ca/">winnipegautoaesthetics.ca</a>. Photos are the shop's own, with licence plates covered. The tint SUV, the closing clip and the edges of two wide photos were made digitally for this concept.</p>
 </footer>
 <script type="module" src="{{app.js}}"></script>
 </body>
