@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Winnipeg Auto Aesthetics | Before and after</title>
-<meta name="description" content="Detailing, paint correction, ceramic coating, protection film, window tint and wraps at 251 McPhillips St, Winnipeg. Every job, before and after.">
+<title>Winnipeg Auto Aesthetics | Six things that happen to every car here</title>
+<meta name="description" content="Salt, car washes, water, gravel, sun and the same colour for too long. What each one does to a car in Winnipeg, and what Winnipeg Auto Aesthetics does about it. 251 McPhillips St.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#121314">
+<meta name="theme-color" content="#f4f5f4">
 <link rel="icon" href="{{img/icon.png}}" type="image/png">
 <link rel="apple-touch-icon" href="{{img/icon.png}}">
+<link rel="preload" href="{{fonts/archivo-x700.woff2}}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{fonts/archivo-500.woff2}}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{fonts/archivo-400.woff2}}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{img/hero2-off.webp}}" as="image" type="image/webp" fetchpriority="high">
@@ -16,39 +17,45 @@
 <style>/*CSS*/</style>
 </head>
 <body>
-<a class="skip" href="#detailing">Skip to the work</a>
+<a class="skip" href="#salt">Skip to the six things</a>
 
 <header class="strip">
   <a class="mark" href="#top" aria-label="Winnipeg Auto Aesthetics, back to top">{{logo}}<span>Winnipeg<br>Auto Aesthetics</span></a>
+  <div class="gauge">
+    <button class="read" type="button" aria-expanded="false" aria-controls="contents" aria-label="Contents"><output id="now" aria-hidden="true">Contents</output>{{icon:down}}</button>
+    <nav id="contents" class="index" hidden aria-label="Contents">
+      <a href="#salt">Salt</a><a href="#washes">Car washes</a><a href="#water">Water</a><a href="#gravel">Gravel</a><a href="#sun">Sun</a><a href="#boredom">Boredom</a>
+      <a href="#work">Recent afters</a><a href="#prices">Your list</a><a href="#who">The shop</a><a href="#visit">Visit</a>
+    </nav>
+  </div>
   <a class="tally" href="#sum" hidden><b></b><span>Your list</span></a>
   <a class="call" href="tel:+12042974303">(204) 297-4303</a>
   <a class="btn" href="{{book}}">Book</a>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="contents" aria-label="Contents">{{icon:list}}{{icon:x}}</button>
-  <nav id="contents" class="index" hidden aria-label="Contents">
-    <a href="#detailing">Detailing</a><a href="#correction">Paint correction</a><a href="#ceramic">Ceramic coating</a><a href="#film">Protection film</a><a href="#tint">Window tint</a><a href="#wrap">Wraps</a><a href="#work">Recent afters</a><a href="#prices">Your list</a><a href="#who">The shop</a><a href="#visit">Visit</a>
-    <p><a href="tel:+12042974303">(204) 297-4303</a><br>251 McPhillips St, every day 8 to 7</p>
-  </nav>
 </header>
 
 <main>
 <section class="hero" id="top" aria-labelledby="h-top">
-  <figure class="pair">
-    <div class="shop cmp plate" id="lights" data-label="Drag between the shop with the lights off and on">
-      <picture class="off"><img src="{{img/hero2-off.webp}}" width="984" height="1440" alt="" fetchpriority="high"></picture>
-      <picture class="led" aria-hidden="true"><img src="{{img/hero2-660.webp}}" srcset="{{img/hero2-660.webp}} 660w, {{img/hero2-984.webp}} 984w" sizes="(min-width:900px) 560px, 100vw" width="984" height="1440" alt=""></picture>
-      <picture class="on"><img src="{{img/hero2-660.webp}}" srcset="{{img/hero2-660.webp}} 660w, {{img/hero2-984.webp}} 984w" sizes="(min-width:900px) 560px, 100vw" width="984" height="1440" alt="Dark grey Porsche 911 in the shop as the lights come on, the wall light reflected in its rear glass"></picture>
-      <img class="b" src="{{img/hero2-off.webp}}" width="984" height="1440" alt="">
+  <div class="zoom">
+    <div class="stage">
+      <svg class="cut" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="waa-cut" clipPathUnits="userSpaceOnUse"><path id="waa-path" clip-rule="evenodd" transform="translate(27 190) scale(1.68)" d="{{letters}}"/></clipPath></defs></svg>
+      <div class="win">
+        <div class="shop">
+          <picture class="off"><img src="{{img/hero2-off.webp}}" width="984" height="1440" alt="" fetchpriority="high"></picture>
+          <picture class="led" aria-hidden="true"><img src="{{img/hero2-660.webp}}" srcset="{{img/hero2-660.webp}} 660w, {{img/hero2-984.webp}} 984w" sizes="100vw" width="984" height="1440" alt=""></picture>
+          <picture class="on"><img src="{{img/hero2-660.webp}}" srcset="{{img/hero2-660.webp}} 660w, {{img/hero2-984.webp}} 984w" sizes="100vw" width="984" height="1440" alt="The shop, seen through the letters of the WAA logo: a dark grey Porsche 911 as the lights come on"></picture>
+        </div>
+      </div>
+      <h1 id="h-top">Six things that happen to every car in Winnipeg.</h1>
     </div>
-    <figcaption class="ends"><span>Lights off</span><span>Lights on</span></figcaption>
-  </figure>
+  </div>
   <div class="hero-copy">
-    <h1 id="h-top">Before and after. That's the whole job.</h1>
-    <p>Everything we do to a car, next to how it came in. Drag any line on this page.</p>
+    <p>Salt, car washes, water, gravel, sun, and the same colour for too long. What each one does, and what we do about it.</p>
     <div class="acts"><a class="btn" href="{{book}}">Book</a><a class="btn line" href="#prices">See the prices</a></div>
   </div>
 </section>
 
-<section class="job wide" id="detailing" aria-labelledby="h-wash">
+<section class="thing wide" id="salt" data-word="Salt" aria-labelledby="h-salt">
+  <header><h2 id="h-salt">Salt.</h2><p>On the roads from November to April. In your paint, your carpets and under your truck for longer than that.</p></header>
   <figure class="pair">
     <div class="cmp plate" id="ram" data-label="Drag between before and after the wash">
       <img src="{{img/ram-clean-700.webp}}" srcset="{{img/ram-clean-440.webp}} 660w, {{img/ram-clean-700.webp}} 1050w" sizes="(min-width:1240px) 1240px, 100vw" width="1050" height="700" loading="lazy" decoding="async" alt="Black RAM pickup in the shop after detailing, paint glossy">
@@ -57,13 +64,14 @@
     <figcaption class="ends"><span>Before</span><span>After</span></figcaption>
   </figure>
   <div class="text">
-    <h2 id="h-wash"><em>Before:</em> six months of Winnipeg. <em>After:</em> your truck.</h2>
+    <h3>Wash it off properly.</h3>
     <p>Road film, iron, tar and old wax come off before anything else touches the paint. Inside gets the same attention.</p>
-    <div class="pick">{{rows:wash,interior,full,engine}}</div>
+    <div class="pick">{{rows:wash,interior,full,engine,under}}</div>
   </div>
 </section>
 
-<section class="job tall" id="correction" aria-labelledby="h-swirl">
+<section class="thing tall" id="washes" data-word="Car washes" aria-labelledby="h-washes">
+  <header><h2 id="h-washes">Car washes.</h2><p>Spinning brushes and dirty mitts. Thousands of fine scratches that only show up in the sun.</p></header>
   <figure class="pair">
     <div class="cmp plate" id="swirl" data-label="Drag between before and after paint correction">
       <img src="{{img/swirl-after-1097.webp}}" srcset="{{img/swirl-after-720.webp}} 720w, {{img/swirl-after-1097.webp}} 1097w" sizes="(min-width:900px) 600px, 100vw" width="1097" height="1461" loading="lazy" decoding="async" alt="The same door after correction, reflecting the shop and the light like a mirror">
@@ -72,13 +80,14 @@
     <figcaption class="ends"><span>Before</span><span>After</span></figcaption>
   </figure>
   <div class="text">
-    <h2 id="h-swirl"><em>Before:</em> car washes. <em>After:</em> a mirror.</h2>
-    <p>Swirl marks are thousands of fine scratches, and they show up when light hits them. We machine polish them out. If one is too deep to take out safely, you'll hear it before we start.</p>
+    <h3>Polish them out.</h3>
+    <p>We machine polish the clear coat until the light stays sharp across it. If a scratch is too deep to take out safely, you'll hear it before we start.</p>
     <div class="pick">{{rows:correct}}</div>
   </div>
 </section>
 
-<section class="job tall flip" id="ceramic" aria-labelledby="h-coat">
+<section class="thing tall flip" id="water" data-word="Water" aria-labelledby="h-water">
+  <header><h2 id="h-water">Water.</h2><p>It carries the dirt in, dries, and leaves it behind.</p></header>
   <figure class="pair">
     <div class="hood cmp plate" id="hood" data-label="Drag between the hood before and after a ceramic coating">
       <img src="{{img/hood.webp}}" width="1080" height="1920" loading="lazy" decoding="async" alt="Clouds and blue sky reflected in the hood of a dark grey Porsche">
@@ -87,25 +96,27 @@
     <figcaption class="ends"><span>Before</span><span>After <span class="live">(tap to pour)</span></span></figcaption>
   </figure>
   <div class="text">
-    <h2 id="h-coat"><em>Before:</em> water hangs around. <em>After:</em> it leaves.</h2>
-    <p>A ceramic coating makes it hard for water and dirt to hold on, so the car washes faster and keeps its gloss. Paint, trim and glass, with a <span class="nb">5-year</span> warranty.</p>
+    <h3>Coat the paint so nothing holds on.</h3>
+    <p>A ceramic coating makes it hard for water and dirt to grip, so the car washes faster and keeps its gloss. Paint, trim and glass, with a <span class="nb">5-year</span> warranty.</p>
     <div class="pick">{{rows:cnew,cused,wheels}}</div>
   </div>
 </section>
 
-<section class="job wide" id="film" aria-labelledby="h-film">
+<section class="thing wide" id="gravel" data-word="Gravel" aria-labelledby="h-gravel">
+  <header><h2 id="h-gravel">Gravel.</h2><p>The highway throws it. The hood, bumper and mirrors catch it.</p></header>
   <figure class="pair">
     <div class="plate single"><img src="{{img/silverado-1024.webp}}" srcset="{{img/silverado-640.webp}} 826w, {{img/silverado-1024.webp}} 1320w" sizes="(min-width:1240px) 1240px, 100vw" width="1320" height="1024" loading="lazy" decoding="async" alt="Clear film being laid over the hood of a red Chevrolet Silverado"></div>
     <figcaption>Film going onto a Silverado hood.</figcaption>
   </figure>
   <div class="text">
-    <h2 id="h-film">Before and after look the same. That's the point.</h2>
+    <h3>Put film in the way.</h3>
     <p>A clear film over the panels that take the beating. Stones hit film instead of paint, and light scratches in it heal in the sun. <span class="nb">8-year</span> warranty.</p>
     <div class="pick">{{rows:front,whole,lights}}</div>
   </div>
 </section>
 
-<section class="job wide" id="tint" aria-labelledby="h-tint">
+<section class="thing wide" id="sun" data-word="Sun" aria-labelledby="h-sun">
+  <header><h2 id="h-sun">Sun.</h2><p>July, in a parked car. Heat, glare and UV on everything inside.</p></header>
   <figure class="pair">
     <div class="suv cmp plate" id="glass" data-label="Drag between the SUV with clear glass and with tint">
       <img src="{{img/suv-1536.webp}}" srcset="{{img/suv-900.webp}} 900w, {{img/suv-1536.webp}} 1536w" sizes="(min-width:1240px) 1240px, (min-width:900px) 100vw, 150vw" width="1536" height="1024" loading="lazy" decoding="async" alt="White SUV side-on in the shop, seats and wall light visible through its clear windows">
@@ -115,7 +126,7 @@
     <figcaption class="ends"><span>Before</span><span>After</span></figcaption>
   </figure>
   <div class="text">
-    <h2 id="h-tint"><em>Before:</em> a greenhouse. <em>After:</em> shade.</h2>
+    <h3>Tint the glass.</h3>
     <p>Ceramic film cuts heat, glare and UV, even in the lighter shades. Lifetime warranty. Pick the shade you want.</p>
     <div class="pick">
       <div class="shade live">
@@ -124,12 +135,13 @@
         <div class="stops" role="group" aria-label="Jump to a shade"><button type="button" data-s="0">No tint</button><button type="button" data-s="1">50%</button><button type="button" data-s="2">35%</button><button type="button" data-s="3">20%</button><button type="button" data-s="4">5%</button></div>
         <p id="vlt-out" class="says" aria-live="polite"></p>
       </div>
-      {{rows:fronts,around,strip}}
+      {{rows:fronts,around,strip,lamps}}
     </div>
   </div>
 </section>
 
-<section class="job tall" id="wrap" aria-labelledby="h-wrap">
+<section class="thing tall" id="boredom" data-word="Boredom" aria-labelledby="h-boredom">
+  <header><h2 id="h-boredom">Boredom.</h2><p>Nine years of the same silver. It's allowed to change.</p></header>
   <figure class="pair">
     <div class="car cmp plate" id="car" data-label="Drag between the Accord as it came in and in a new colour">
       <img src="{{img/wrap-base-1284.webp}}" srcset="{{img/wrap-base-820.webp}} 820w, {{img/wrap-base-1284.webp}} 1284w" sizes="(min-width:900px) 600px, 100vw" width="1284" height="1284" loading="lazy" decoding="async" alt="Honda Accord Euro R in the shop with a black hood, the wall light reflected in it">
@@ -138,7 +150,7 @@
     <figcaption class="ends"><span>Before</span><span>After</span></figcaption>
   </figure>
   <div class="text">
-    <h2 id="h-wrap"><em>Before:</em> silver. <em>After:</em> anything.</h2>
+    <h3>Wrap it.</h3>
     <p>A full colour change, or just the roof or the hood. The paint underneath stays factory, and it comes off clean when you want a change.</p>
     <div class="pick">
       <div class="live"><div class="swatches" id="swatches" role="group" aria-label="Try a colour"></div><p class="says" id="colour" aria-live="polite"></p></div>
@@ -147,7 +159,7 @@
   </div>
 </section>
 
-<section class="jobs" id="work" aria-labelledby="h-jobs">
+<section class="jobs" id="work" data-word="Recent afters" aria-labelledby="h-jobs">
   <div class="head"><h2 id="h-jobs">Recent afters.</h2><div class="arrows live"><button type="button" aria-label="Previous cars">{{icon:left}}</button><button type="button" aria-label="More cars">{{icon:right}}</button></div></div>
   <ul class="reel" tabindex="0" aria-label="Recent work, scrollable">
     <li><img src="{{img/porsche-640.webp}}" srcset="{{img/porsche-640.webp}} 480w, {{img/porsche-1280.webp}} 960w" sizes="(min-width:900px) 375px, 70vw" width="960" height="1280" loading="lazy" decoding="async" alt="Dark grey Porsche 911 from behind with the wall light reflected along its roof"><p><b>1999 Porsche 911 Carrera</b>Paint correction and ceramic coating, after 27 years of wear.</p></li>
@@ -162,7 +174,7 @@
   <p class="more"><a href="https://www.instagram.com/winnipegautoaesthetics/">More on Instagram</a></p>
 </section>
 
-<section class="prices" id="prices" aria-labelledby="h-prices">
+<section class="prices" id="prices" data-word="Your list" aria-labelledby="h-prices">
   <div class="text"><h2 id="h-prices">Your list.</h2><p>Tick what you want, tell us what you drive, and send it over. These are the shop's posted prices, before tax.</p></div>
   <form id="quote" autocomplete="off">
     <fieldset class="drive live"><legend>What do you drive?</legend>{{vehicles}}</fieldset>
@@ -172,7 +184,7 @@
   <noscript><p class="text">Book any of these <a href="{{book}}">online</a>, or call <a href="tel:+12042974303">(204) 297-4303</a>.</p></noscript>
 </section>
 
-<section class="who" id="who" aria-labelledby="h-who">
+<section class="who" id="who" data-word="The shop" aria-labelledby="h-who">
   <figure class="pair"><div class="plate single"><img src="{{img/portrait-760.webp}}" srcset="{{img/portrait-760.webp}} 694w, {{img/portrait-1408.webp}} 1284w" sizes="(min-width:900px) 520px, 100vw" width="1284" height="1408" loading="lazy" decoding="async" alt="Standing between a black Jeep pickup and a blue Land Rover Defender in a bright garage"></div></figure>
   <div class="text">
     <h2 id="h-who">AJ Cabanlong's shop.</h2>
@@ -182,7 +194,7 @@
   </div>
 </section>
 
-<section class="out" id="visit" aria-labelledby="h-out">
+<section class="out" id="visit" data-word="Visit" aria-labelledby="h-out">
   <div class="drive-out plate">
     <picture><source media="(min-width:900px)" srcset="{{img/drive-wide-last.webp}}" width="1920" height="1080"><img src="{{img/drive-tall-last.webp}}" width="1080" height="1350" loading="lazy" decoding="async" alt="The Porsche pulling out of the shop's bay door into daylight"></picture>
   </div>

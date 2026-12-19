@@ -1,19 +1,42 @@
-// The second concept: every job as a before and after, starting with the lights. Most parts are shared with the first one.
-import { createCompare } from "../src/compare.js"; import { createWater } from "../src/water.js"; import { createQuote } from "../src/quote.js"; import { WRAPS } from "../src/config.js"; import { rowsHTML } from "../src/prices.js"; import { icon } from "../src/icons.js";
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width: 900px)");
+// The second concept: six things that happen to every car here, each with its before and after. Most parts are shared with the first one.
+import { createCompare } from "../src/compare.js"; import { createWater } from "../src/water.js"; import { createQuote } from "../src/quote.js"; import { WRAPS } from "../src/config.js"; import { rowsHTML } from "../src/prices.js"; import { icon, LETTERS } from "../src/icons.js";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const near = (el, fn, margin = "500px") => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); fn(); } }, { rootMargin: margin }).observe(el);
 
-// ---- the lights come on as soon as the lit photo is ready, then the line slides in so you can turn them off again
-{ const shop = $("#lights"), on = $(".on img", shop), line = createCompare(shop, { start: 0, rest: 16, auto: false, reduced });
-  const go = () => { shop.classList.add("lit"); setTimeout(() => line.glide(16, 900), reduced ? 0 : 2300); };
-  Promise.race([on.decode().catch(() => {}), new Promise((r) => setTimeout(r, 4500))]).then(() => setTimeout(go, reduced ? 0 : 320)); }
+// ---- the opener. The letters are cut out of the page with the shop behind them; the lights come on inside; scrolling dives through the W into the room.
+{ const stage = $(".stage"), win = $(".win"), zoom = $(".zoom"), on = $(".on img"), pts = LETTERS.match(/[ML]\s*[-\d.]+\s+[-\d.]+|Z/g).map((t) => (t === "Z" ? "Z" : [t[0], ...t.slice(1).trim().split(/\s+/).map(Number)]));
+  const F = [42.9, 25.9], R = 8.17; let geo = null;                                 // the widest point inside the W, in logo units
+  const path = (k) => pts.map((t) => (t === "Z" ? "Z" : `${t[0]}${(geo.fx + (geo.tx + t[1] * geo.s - geo.fx) * k).toFixed(1)} ${(geo.fy + (geo.ty + t[2] * geo.s - geo.fy) * k).toFixed(1)}`)).join("");
+  const fit = () => {
+    const vw = stage.clientWidth, vh = stage.clientHeight, lw = Math.min(vw * 0.86, 680), s = lw / 200, tx = (vw - lw) / 2, ty = Math.max(24, vh * 0.42 - 83.8 * s / 2);
+    const fx = tx + F[0] * s, fy = ty + F[1] * s, far = Math.hypot(Math.max(fx, vw - fx), Math.max(fy, vh - fy)), K = (far / (R * s)) * 1.04; geo = { s, tx, ty, fx, fy, K };
+    [0, 0.25, 0.5, 0.75, 1].forEach((t, i) => win.style.setProperty(`--d${i}`, `"${path(K ** t)}"`)); win.classList.add("ready");
+  };
+  fit(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fit, 120); });
+  const go = () => $(".shop").classList.add("lit"); Promise.race([on.decode().catch(() => {}), new Promise((r) => setTimeout(r, 4500))]).then(() => setTimeout(go, reduced ? 0 : 320));
+  if (!reduced && !CSS.supports("animation-timeline: view()")) {                     // no scroll-driven animations: scrub by hand while the opener is on screen
+    const h1 = $("h1", stage); let on_ = false; const tick = () => { if (!on_) return; const run = zoom.offsetHeight - stage.offsetHeight, p = Math.min(1, Math.max(0, (scrollY - zoom.offsetTop) / run)); win.style.clipPath = `path(evenodd, "${path(geo.K ** Math.min(1, p / 0.82))}")`; h1.style.opacity = Math.max(0, 1 - p / 0.22); requestAnimationFrame(tick); };
+    new IntersectionObserver(([e]) => { const was = on_; on_ = e.isIntersecting; if (on_ && !was) tick(); }).observe(zoom);
+  }
+}
 
-// ---- contents
-const burger = $(".burger"), menu = $("#contents"), setMenu = (o) => { menu.hidden = !o; burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Close contents" : "Contents"); if (!wide.matches) root.style.overflow = o ? "hidden" : ""; };
-burger.onclick = () => setMenu(menu.hidden); menu.onclick = (e) => e.target.closest("a") && setMenu(false); wide.addEventListener("change", () => setMenu(false));
-addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); burger.focus(); } });
-addEventListener("pointerdown", (e) => { if (!menu.hidden && wide.matches && !e.target.closest(".index, .burger")) setMenu(false); });
+// ---- where you are, in the strip, and the contents behind it
+const read = $(".read"), out = $("#now"), index = $("#contents"); {
+  const marks = $$("[data-word] > header h2, [data-word] > .head h2, [data-word] > .text h2, .out .sign h2, .who .text h2"), passed = new Map(marks.map((h) => [h, false])); let now = "";
+  const show = (sec) => {
+    const v = sec ? sec.dataset.word : "Contents"; if (v === now) return; const down = !!now; now = v; out.textContent = v; read.setAttribute("aria-label", sec ? `${v}, contents` : "Contents");
+    if (!reduced && down) out.animate([{ transform: "translateY(45%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
+    $$("a", index).forEach((a) => a.toggleAttribute("aria-current", !!sec && a.getAttribute("href") === "#" + sec.id));
+  };
+  // the root is everything below a line 28% down the screen, extended far past the bottom; a heading whose top is above the line has been passed
+  const io = new IntersectionObserver((es) => { for (const e of es) passed.set(e.target, e.boundingClientRect.top < (e.rootBounds?.top ?? innerHeight * 0.28)); show(marks.filter((h) => passed.get(h)).pop()?.closest("[data-word]") || null); }, { rootMargin: "-28% 0px 100000px 0px", threshold: [0, 1] });
+  marks.forEach((h) => io.observe(h));
+  const set = (o) => { index.hidden = !o; read.setAttribute("aria-expanded", o); };
+  read.onclick = () => set(index.hidden); index.onclick = (e) => e.target.closest("a") && set(false);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !index.hidden) { set(false); read.focus(); } });
+  addEventListener("pointerdown", (e) => { if (!index.hidden && !e.target.closest(".gauge")) set(false); });
+}
 
 // ---- before and after
 createCompare($("#ram"), { start: 88, rest: 42, reduced }); createCompare($("#swirl"), { start: 100, rest: 14, follow: true, reduced });
@@ -22,7 +45,7 @@ createCompare($("#glass"), { start: 92, rest: 44, reduced }); createCompare($("#
 // ---- water on the hood: the beads only live on the after side of the line
 { const hood = $("#hood"), img = $("img", hood); createCompare(hood, { start: 96, rest: 48, tap: false, reduced });
   near(hood, async () => { img.loading = "eager"; try { await img.decode(); createWater(hood, { reduced }); const cv = $("canvas", hood); if (cv) $(".b", hood).before(cv); } catch (e) { console.warn("water off:", e); } }, "700px");
-  if (!document.createElement("canvas").getContext("webgl2")) $("#ceramic .ends .live").hidden = true; }
+  if (!document.createElement("canvas").getContext("webgl2")) $("#water .ends .live").hidden = true; }
 
 // ---- tint: any shade, front and back
 const shade = { touched: false, at: 3 }, VLT = [100, 50, 35, 20, 5]; {
@@ -56,7 +79,7 @@ if (!reduced) $$("video[data-src]").forEach((vid) => new IntersectionObserver(([
   const ends = () => { prev.disabled = reel.scrollLeft < 8; next.disabled = reel.scrollLeft > reel.scrollWidth - reel.clientWidth - 8; }, go = (d) => reel.scrollBy({ left: d * reel.clientWidth * 0.7, behavior: reduced ? "auto" : "smooth" }); prev.onclick = () => go(-1); next.onclick = () => go(1); reel.addEventListener("scroll", ends, { passive: true }); new ResizeObserver(ends).observe(reel); ends();
   reel.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && !e.button) grab = { x: e.clientX, s: reel.scrollLeft }; }); addEventListener("pointermove", (e) => { if (grab) { const dx = e.clientX - grab.x; if (Math.abs(dx) > 4) reel.classList.add("drag"); reel.scrollLeft = grab.s - dx; } }, { passive: true }); addEventListener("pointerup", () => { grab = null; reel.classList.remove("drag"); }); }
 
-// ---- the list. The rows under each job are the same checkboxes, kept in step with it.
+// ---- the list. The rows under each thing are the same checkboxes, kept in step with it.
 const form = $("#quote"), tally = $(".tally");
 const quote = createQuote(form, tally, () => ({ shade: shade.touched && shade.at ? VLT[shade.at] : 0, colour: wrap.name }));
 {

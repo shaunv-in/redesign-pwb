@@ -1,7 +1,7 @@
 // Builds waa/ into public/WAA: the first concept at /WAA/ and the second at /WAA/v2/, sharing one set of hashed assets.
 //   node waa/build.mjs
 import { build } from "esbuild"; import { createHash } from "node:crypto"; import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, rmSync, existsSync } from "node:fs"; import { join, dirname, relative, extname, basename } from "node:path"; import { fileURLToPath } from "node:url";
-import { book, VEHICLES } from "./src/config.js"; import { priceHTML, rowsHTML } from "./src/prices.js"; import { icon, LOGO } from "./src/icons.js";
+import { book, VEHICLES } from "./src/config.js"; import { priceHTML, rowsHTML } from "./src/prices.js"; import { icon, LOGO, LETTERS } from "./src/icons.js";
 const here = dirname(fileURLToPath(import.meta.url)), out = join(here, "../public/WAA"), assets = join(here, "assets"), map = {}, used = new Set();
 const pages = [{ dir: "src", out: "", js: "app.js" }, { dir: "v2", out: "v2", js: "app2.js" }];
 if (existsSync(out)) rmSync(out, { recursive: true }); mkdirSync(join(out, "v2"), { recursive: true });
@@ -9,7 +9,7 @@ const hash = (b) => createHash("sha256").update(b).digest("hex").slice(0, 8), pu
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return f.startsWith(".") ? [] : statSync(p).isDirectory() ? walk(p) : [p]; });
 for (const f of walk(assets)) { const k = relative(assets, f); if (!/\.(txt|md)$/.test(k)) map[k] = put(k, readFileSync(f)); }
 const url = (k) => { if (!map[k]) throw new Error("missing asset " + k); used.add(k); return "/WAA/" + map[k]; };
-const parts = { logo: () => LOGO, prices: () => priceHTML("car"), book: () => book(), vehicles: () => Object.entries(VEHICLES).map(([k, n], i) => `<label><input type="radio" name="vehicle" value="${k}"${i ? "" : " checked"}>${n}</label>`).join("") };
+const parts = { logo: () => LOGO, letters: () => LETTERS, prices: () => priceHTML("car"), book: () => book(), vehicles: () => Object.entries(VEHICLES).map(([k, n], i) => `<label><input type="radio" name="vehicle" value="${k}"${i ? "" : " checked"}>${n}</label>`).join("") };
 const fill = (s) => s.replace(/\{\{([^}]+)\}\}/g, (_, k) => (parts[k] ? parts[k]() : k.startsWith("icon:") ? icon(k.slice(5)) : k.startsWith("book:") ? book(k.slice(5)) : k.startsWith("rows:") ? rowsHTML(k.slice(5).split(","), "car") : url(k)));
 const wraps = Object.fromEntries(Object.keys(map).filter((k) => /^img\/wrap-(?!base)/.test(k)).map((k) => [basename(k, ".webp").slice(5), url(k)]));
 const kb = (f) => (statSync(join(out, f)).size / 1024).toFixed(0) + " KB";

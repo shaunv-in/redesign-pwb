@@ -5,7 +5,7 @@ Two concept sites for Winnipeg Auto Aesthetics, served behind one password.
 | | Address | Source | What it is |
 | --- | --- | --- | --- |
 | The first (Shaun calls it v1) | `/WAA/` | `src/` | A plain, real-photo site: sections per service, Barlow |
-| The second (v2) | `/WAA/v2/` | `v2/` | Before and after: every job is a drag line between how the car came in and how it left, starting with the shop lights. Archivo |
+| The second (v2) | `/WAA/v2/` | `v2/` | White. Opens on the shop seen through the WAA letters (the lights come on inside them, scrolling dives through the W into the room), then six things that happen to every car here (salt, car washes, water, gravel, sun, boredom), each with a before-and-after drag line and the fix. Archivo |
 
     node waa/build.mjs      builds both into public/WAA (commit the output, Vercel serves it as is)
     node waa/dev.mjs        runs them locally behind the real gate: http://localhost:4175/WAA and /WAA/v2/
@@ -16,7 +16,8 @@ Shared between the two: `src/config.js` (prices, hours, Square links, the Decemb
 | --- | --- |
 | Words | `src/index.html` or `v2/index.html` |
 | Prices, hours, booking links, the December offer, wrap colours | `src/config.js` (both pages read it) |
-| Which services appear under a job in v2 | the `{{rows:...}}` placeholders in `v2/index.html` |
+| Which services appear under one of the six things in v2 | the `{{rows:...}}` placeholders in `v2/index.html` |
+| The opener's zoom point and size | `v2/main.js`, the first block: `F` is the widest point inside the W in logo units, `lw` the letters' width |
 | Colours, type, layout | `src/styles.css` or `v2/styles.css`, tokens at the top |
 | Sliders, water, tint, wraps | `src/main.js` or `v2/main.js`, `src/compare.js` |
 | Password | `gate.js`: `sha256("hexlight" + PASSWORD IN CAPITALS)` |
