@@ -17,6 +17,14 @@
       "destination": "/WAA/index.html"
     },
     {
+      "source": "/WAA/v2",
+      "destination": "/WAA/v2/index.html"
+    },
+    {
+      "source": "/WAA/v2/",
+      "destination": "/WAA/v2/index.html"
+    },
+    {
       "source": "/((?!WAA/|bay-door/).*)",
       "destination": "/index.html"
     }
@@ -69,6 +77,15 @@
     },
     {
       "source": "/WAA/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/WAA/v2/",
       "headers": [
         {
           "key": "Cache-Control",

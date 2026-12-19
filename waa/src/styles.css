@@ -146,7 +146,7 @@ figcaption { margin: 12px var(--pad) 0; color: var(--dim); font-size: .9375rem; 
 /* tint */
 .suv { position: relative; overflow: hidden; margin: 28px calc(var(--pad) * -1) 0; aspect-ratio: 5 / 4; background: #1a1b1c; }
 .suv img { position: absolute; left: -41%; top: -13%; width: 153%; max-width: none; }
-.glass { opacity: 0; } html:not(.js) .back { opacity: .7; } html:not(.js) .front { opacity: .32; }
+.glass { opacity: 0; } html:not(.js) .back { opacity: .75; } html:not(.js) .front { opacity: .6; }
 .shade { margin-top: 24px; } html:not(.js) .shade { display: none; }
 .shade label { display: block; font-weight: 600; }
 .shade input { -webkit-appearance: none; appearance: none; display: block; width: calc(100% - 20% + 32px); height: 44px; margin: 4px calc(10% - 16px) 0; background: none; cursor: grab; touch-action: pan-y; }

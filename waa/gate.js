@@ -24,7 +24,7 @@ button{height:52px;border:0;border-radius:6px;background:#f4f4f2;color:#131415;f
 (function(){var f=document.forms[0],b=f.querySelector("button"),bad=document.getElementById("bad");
 f.addEventListener("submit",function(e){if(!window.fetch)return;e.preventDefault();b.disabled=true;bad.textContent="";f.classList.remove("bad");
  fetch(f.action,{method:"POST",body:new FormData(f),headers:{"x-gate":"1"}}).then(function(r){if(r.status===204){var to=f.elements.next.value||"/WAA/";
-  fetch(to).then(function(r){return r.text()}).then(function(h){(h.match(/\\/WAA\\/(?:app|barlow|hero)[\\w.-]*\\.[0-9a-f]{8}\\.\\w+/g)||[]).forEach(function(u){fetch(u).catch(function(){})})}).catch(function(){}).then(function(){location.replace(to)})}
+  fetch(to).then(function(r){return r.text()}).then(function(h){(h.match(/\\/WAA\\/(?:app2?|barlow|archivo|hero)[\\w.-]*\\.[0-9a-f]{8}\\.\\w+/g)||[]).forEach(function(u){fetch(u).catch(function(){})})}).catch(function(){}).then(function(){location.replace(to)})}
   else{f.classList.add("bad");bad.textContent=r.status===401?"That's not it. Try again.":"Something stuck. Try again.";b.disabled=false;f.elements.password.select()}}).catch(function(){b.disabled=false;bad.textContent="No connection. Try again."})})})();
 </script></body></html>`;
 
