@@ -10,7 +10,7 @@ export function createQuote(form, mini, extras) {
     for (const i of list.querySelectorAll(".item i")) i.innerHTML = icon("check"); marks(); total_();
   }
   const marks = () => { for (const l of list.querySelectorAll(".item")) { const o = byId(l.dataset.id), i = l.querySelector("input"), off = !!o.needs && !o.needs.some((n) => pick.has(n)); i.checked = pick.has(o.id); i.disabled = off; l.classList.toggle("off", off); } };
-  const label = (o) => { const n = o.name[0].toLowerCase() + o.name.slice(1), x = extras(); return o.group.id === "film" ? `Film: ${n}` : o.group.id === "tint" ? `Tint: ${n}${o.id === "around" && x.shade ? ` at ${x.shade}%${x.shade < 50 ? " (front doors at 50%)" : ""}` : ""}` : o.group.id === "wrap" ? `Wrap: ${n}${o.id === "colour" && x.colour ? `, ${x.colour.toLowerCase()}` : ""}` : o.name; };
+  const label = (o) => { const n = o.name[0].toLowerCase() + o.name.slice(1), x = extras(); return o.group.id === "film" ? `Film: ${n}` : o.group.id === "tint" ? `Tint: ${n}${o.id === "around" && x.shade ? ` at ${x.shade}%` : ""}` : o.group.id === "wrap" ? `Wrap: ${n}${o.id === "colour" && x.colour ? `, ${x.colour.toLowerCase()}` : ""}` : o.name; };
   const text = () => `Hi WAA, can I get a price on this?\n${car || VEHICLES[v]}\n${live().map((o) => "- " + label(o)).join("\n")}\nYour site says ${total} before tax.\nWhen could I bring it in?`;
 
   function total_() {

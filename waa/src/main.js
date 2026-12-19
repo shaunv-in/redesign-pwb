@@ -18,11 +18,11 @@ createCompare($("#ram"), { start: 88, rest: 42, reduced }); createCompare($("#sw
 // ---- water on the hood
 { const hood = $("#hood"), img = $("img", hood); near(hood, async () => { img.loading = "eager"; try { await img.decode(); createWater(hood, { reduced }); } catch (e) { console.warn("water off:", e); } }, "700px"); if (!document.createElement("canvas").getContext("webgl2")) $("#ceramic figcaption").hidden = true; }
 
-// ---- tint: the real rule is built in, front doors never go past 50%
+// ---- tint: whatever shade the customer wants, front and back
 const shade = { touched: false, at: 3 }, VLT = [100, 50, 35, 20, 5]; {
   const r = $("#vlt"), [front, back] = $$(".glass"), out = $("#vlt-out"), stops = $$(".stops button"); let raf = 0;
-  const SAY = ["<b>No tint.</b> Clear factory glass.", "<b>50%</b> is light, and the darkest the front doors can go in Manitoba.", "<b>35%</b> behind the driver. Front doors stay at 50%, Manitoba's limit.", "<b>20%</b> behind the driver. Front doors stay at 50%, Manitoba's limit.", "<b>5%</b> behind the driver, as dark as it gets. Front doors stay at 50%, Manitoba's limit."];
-  const B = [0, 0.6, 0.75, 0.88, 1], F = [0, 0.6, 0.6, 0.6, 0.6], mix = (a, t) => { const i = Math.min(3, Math.floor(t)); return a[i] + (a[i + 1] - a[i]) * (t - i); }; let said = -1;
+  const SAY = ["<b>No tint.</b> Clear factory glass.", "<b>50%.</b> Light. Takes the glare off without going dark.", "<b>35%.</b> The middle. Private from outside, clear from the driver's seat.", "<b>20%.</b> Dark. What most people picture when they say tint.", "<b>5%.</b> As dark as it gets."];
+  const B = [0, 0.6, 0.75, 0.88, 1], F = B, mix = (a, t) => { const i = Math.min(3, Math.floor(t)); return a[i] + (a[i + 1] - a[i]) * (t - i); }; let said = -1;
   const set = (t) => { r.value = t; front.style.opacity = mix(F, t); back.style.opacity = mix(B, t); const i = Math.round(t); if (i !== said) { said = i; shade.at = i; out.innerHTML = SAY[i]; r.setAttribute("aria-valuetext", i ? `${VLT[i]}% light let through` : "No tint"); stops.forEach((b, k) => b.setAttribute("aria-pressed", k === i)); } };
   const glide = (to, ms) => { cancelAnimationFrame(raf); if (reduced) return set(to); const a = +r.value, t0 = performance.now(), go = (n) => { const k = Math.min(1, (n - t0) / ms); set(a + (to - a) * (1 - (1 - k) ** 3)); if (k < 1) raf = requestAnimationFrame(go); else quote.refresh(); }; raf = requestAnimationFrame(go); }, take = () => { shade.touched = true; cancelAnimationFrame(raf); };
   r.addEventListener("input", () => { take(); set(+r.value); }); r.addEventListener("change", () => glide(Math.round(+r.value), 200));
@@ -53,10 +53,3 @@ const wrap = { name: "" }; {
 const mini = document.createElement("a"); mini.className = "mini"; mini.href = "#sum"; mini.innerHTML = "<b></b><span>Send the list</span>"; $("main").append(mini);
 const quote = createQuote($("#quote"), mini, () => ({ shade: shade.touched && shade.at ? VLT[shade.at] : 0, colour: wrap.name }));
 { let list = false, sum = false; const sync = () => mini.classList.toggle("up", mini.classList.contains("has") && list && !sum); mini.addEventListener("sync", sync); new IntersectionObserver(([e]) => { list = e.isIntersecting; sync(); }, { rootMargin: "-120px 0px -80px" }).observe($("#quote")); new IntersectionObserver(([e]) => { sum = e.isIntersecting; sync(); }, { rootMargin: "0px 0px -90px" }).observe($("#sum")); $$("[data-open]", document).forEach((a) => a.tagName === "A" && a.addEventListener("click", () => quote.open(a.dataset.open))); }
-
-// ---- and out into daylight. The still of the car outside is always there underneath; the clip only plays over it.
-if (!reduced) { const box = $("#drive"), v = $("video", box); let ready = false;
-  near(box, () => { const k = wide.matches ? "wide" : "tall"; v.poster = v.dataset[k + "Poster"]; v.src = v.dataset[k]; v.preload = "auto"; v.load(); ready = true; }, "900px");
-  const again = document.createElement("button"); again.type = "button"; again.className = "again"; again.hidden = true; again.innerHTML = icon("again") + "Again"; box.append(again);
-  const play = () => { again.hidden = true; box.classList.add("play"); v.currentTime = 0; v.play().catch(() => { box.classList.remove("play"); again.hidden = false; }); }; again.onclick = play; v.addEventListener("ended", () => (again.hidden = false)); v.addEventListener("error", () => box.classList.remove("play"));
-  let played = false; new IntersectionObserver(([e]) => { if (e.intersectionRatio > 0.45 && !played && ready) { played = true; play(); } else if (!e.isIntersecting && v.ended) { played = false; } }, { threshold: [0, 0.45, 0.6] }).observe(box); }
