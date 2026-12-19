@@ -258,7 +258,8 @@ void main(){
   if(uFilmOn > 0.){
     c = mix(c, vec3(.72, .80, .84) * (E * .42 + .012) + env(vP, normalize(R + (n2.rgb - .5) * .5), .12, pix) * .12, soap * .88) + LED * fe * (.55 + E * .5);
     c += film * vec3(.05, .42, .42) * (.0017 + .05 * pow(1. - nv, 4.)) * uFilmTint;
-    for(int i = 0; i + 1 < uCuts; i++){ vec4 k = uCut[i], j = uCut[i + 1]; if(k.w > 0. && j.w > 0.){ vec3 ab = j.xyz - k.xyz, ap = vO - k.xyz; float h = sat(dot(ap, ab) / max(dot(ab, ab), 1e-6)), ds = length(ap - ab * h); c += film * LED * (exp(-ds * ds * 160000.) * .9 + exp(-ds * ds * 12000.) * .05) * j.w; } } }
+    float sc = 0.; for(int i = 0; i + 1 < uCuts; i++){ vec4 k = uCut[i], j = uCut[i + 1]; if(k.w > 0. && j.w > 0.){ vec3 ab = j.xyz - k.xyz, ap = vO - k.xyz; float h = sat(dot(ap, ab) / max(dot(ab, ab), 1e-6)); vec3 dv = ap - ab * h; float off = dot(dv, nf); dv -= nf * off;   // the touch shell sits a few mm off the paint
+      float ds = length(dv), w = .0011 + .5 * length(fwidth(vO)); sc = max(sc, step(abs(off), .05) * (exp(-ds * ds / (w * w)) * .8 + exp(-ds * ds * 9000.) * .04) * j.w); } } c += film * LED * sc; }
   c += edge * step(.001, abs(uWrapZ) - 3. < 0. ? 1. : 0.) * (LED * .10 + clear * .05);
 
   // --- water, foam and grime sit on top

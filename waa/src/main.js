@@ -8,7 +8,6 @@ import { WRAPS } from "./config.js";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches, coarse = matchMedia("(pointer: coarse)").matches;
-root.classList.add("js");
 
 // ---------------------------------------------------------------- the five cells: loading, then where you are
 const cellEls = $$(".cells path"); let cellKey = "";
@@ -18,7 +17,7 @@ cells([1, 0, 0, 0, 0]);
 
 // ---------------------------------------------------------------- menu
 const menuBtn = $(".cells"), menu = $("#menu");
-const openMenu = (o) => { menu.hidden = !o; menuBtn.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; if (o) $("a", menu).focus({ preventScroll: true }); };
+const openMenu = (o) => { menu.hidden = !o; menuBtn.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; if (o) menu.focus({ preventScroll: true }); }; menu.tabIndex = -1;
 menuBtn.onclick = () => openMenu(menu.hidden);
 menu.addEventListener("click", (e) => e.target.closest("a") && openMenu(false));
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { openMenu(false); menuBtn.focus(); } });
@@ -45,7 +44,7 @@ boot().catch((e) => { console.warn("3D bay unavailable:", e); flat(); });
 function flat() { root.classList.add("flat"); cells(ALL); $("#hint").hidden = true; }
 
 async function boot() {
-  const canvas = $("#bay"), mobile = coarse || innerWidth < 900;
+  const canvas = $("#bay"), stage = $("#stage"), mobile = coarse || innerWidth < 900;
   const scene = await createScene(canvas, { car: ASSETS["car.bin"], shadow: ASSETS["shadow.webp"], mobile, step: (n) => cells(ALL.map((_, i) => i <= n)) });
   if (!scene) return flat();
   scene.setFinger(fingerCanvas()); cells([1, 1, 1, 1, 0]); scene.setSign(await flatPhrases("Anybody"));
@@ -53,7 +52,7 @@ async function boot() {
 
   // size: follow the width, ignore the few pixels a phone's address bar adds and removes
   let W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, mobile ? 1.8 : 2);
-  const size = () => { const r = $("#stage").getBoundingClientRect(); if (r.width !== W || Math.abs(r.height - H) > 120) { W = r.width; H = r.height; scene.resize(W, H, dpr); busy = performance.now() + 400; } d.measure(); };
+  const size = () => { const r = stage.getBoundingClientRect(); if (r.width !== W || Math.abs(r.height - H) > 120) { W = r.width; H = r.height; scene.resize(W, H, dpr); busy = performance.now() + 400; } d.measure(); };
   let busy = 0; addEventListener("resize", size); new ResizeObserver(() => d.measure()).observe(document.body); size(); document.fonts.ready.then(() => d.measure());
 
   hooks.wrap = (w) => d.setWrap(w); hooks.vlt = (v) => { d.vlt = v; }; d.vlt = SHADES[+vlt.value] / 100; hooks.pick = (s, last) => { d.sel = s; if (last) d.look({ detail: 1.05, paint: 0.75, film: 0.5, tint: 1.75, wrap: 0.95 }[last]); }; hooks.pick(picked);
@@ -64,8 +63,8 @@ async function boot() {
   const spray = (p, n, k = 1) => { for (let i = 0; i < 2 * k; i++) scene.emit(p, [n[0] * 0.5 + (Math.random() - 0.5) * 0.9, n[1] * 0.4 + Math.random() * 0.5, n[2] * 0.5 + (Math.random() - 0.5) * 0.9], 0); for (let i = 0; i < 5 * k; i++) scene.emit(p, [n[0] * 1.1 + (Math.random() - 0.5) * 2.4, n[1] * 0.8 + Math.random() * 1.9, n[2] * 1.1 + (Math.random() - 0.5) * 2.4], 1); };
   const job = () => (d.mode !== "film" ? null : d.g < 1.9 ? "wash" : d.g > 1.95 && d.g < 2.98 ? "polish" : d.g > 5.02 && d.g < 6 ? "scratch" : null);
   function rub(hit, what, now, hand) {
-    const a = prev && now - prev.t < 160 && Math.hypot(...hit.p.map((v, i) => v - prev.p[i])) < 0.7 ? prev.p : hit.p, len = Math.hypot(...hit.p.map((v, i) => v - a[i])), step = what === "scratch" ? 0.045 : 0.055, n = Math.max(1, Math.ceil(len / step));
-    if (what === "scratch") { if (a === hit.p) scene.cuts.push({ p: hit.p, t: scene.time, brk: true }); if (len > 0.02 || a === hit.p) { scene.cuts.push({ p: hit.p.map((v, i) => v + hit.n[i] * 0.001), t: scene.time }); if (scene.cuts.length > 60) scene.cuts.splice(0, 30); } else return; }
+    const a = prev && now - prev.t < 160 && Math.hypot(...hit.p.map((v, i) => v - prev.p[i])) < 0.7 ? prev.p : hit.p, len = Math.hypot(...hit.p.map((v, i) => v - a[i])), step = 0.055, n = Math.max(1, Math.ceil(len / step));
+    if (what === "scratch") { if (a === hit.p) scene.cuts.push({ p: hit.p, t: scene.time, brk: true }); if (len > 0.03 || a === hit.p) { scene.cuts.push({ p: hit.p.map((v, i) => v + hit.n[i] * 0.001), t: scene.time }); if (scene.cuts.length > 60) scene.cuts.splice(0, 30); } else return; }
     else for (let i = 1; i <= n; i++) { const p = a.map((v, k) => v + ((hit.p[k] - v) * i) / n); scene.stamp(p, hit.n, what === "wash" ? 0.19 : 0.17, what === "wash" ? 0 : 1, what === "wash" ? 0.55 : 0.4); }
     if (what === "wash" && hand) spray([hit.p[0], hit.p[1], hit.p[2] + st.carZ], hit.n, 1);
     prev = { p: hit.p, t: now }; busy = now + (what === "scratch" ? 2800 : 1800);
@@ -96,9 +95,11 @@ async function boot() {
   function tune(ms) { if (perf.lock || ms > 120) return; perf.sum += ms; if (++perf.n < 45) return; const avg = perf.sum / perf.n; perf.n = perf.sum = 0; if (perf.before) { if (avg > perf.before * 0.9) { dpr /= 0.78; scene.resize(W, H, dpr); perf.lock = true; return; } perf.before = 0; } if (avg > 23 && perf.step < 3) { perf.step++; perf.before = avg; dpr *= 0.78; scene.resize(W, H, dpr); } }
   let last = performance.now(), ran = false; t0 = last;
   function frame(now) {
-    requestAnimationFrame(frame); const raw = now - last, dt = Math.min(0.05, raw / 1000); last = now; if (document.hidden || !d.scroll()) { ran = false; return; }
+    requestAnimationFrame(frame); const raw = now - last, dt = Math.min(0.05, raw / 1000); last = now; if (document.hidden || !d.scroll()) { ran = false; if (!d.visible) cells(ALL); return; }
     d.vltNow = d.vltNow === undefined ? d.vlt : d.vltNow + (d.vlt - d.vltNow) * (1 - Math.exp(-dt * 7)); const moved = d.update(dt); demo(now); weather(now, dt);
     if (st.lampOn > 0) { const s = now / 1000, auto = [0.55 + 0.42 * Math.sin(s * 0.55), 1.42, 2.35 + 0.35 * Math.cos(s * 0.41)]; const e = scene.eye, to = lampTo ? lampTo.p.map((v, i) => v + lampTo.n[i] * 0.55 + ((e[i] - v) / 3) * 0.28) : auto; const k = reduced ? 1 : 1 - Math.exp(-dt * 6); lamp = lamp.map((v, i) => v + (to[i] - v) * k); st.lamp = lamp; } else lampTo = null;
+    if (!wiped && d.mode === "film" && d.g > 0.45) say();
+    const shade = d.mode === "film" ? (d.g < 0.82 ? "hero" : d.g > 2.90 && d.g < 4.0 ? "" : "copy") : d.mode === "out" ? "copy" : ""; if (stage.dataset.s !== shade) stage.dataset.s = shade;
     cells(d.mode === "price" ? d.sel.hex : d.mode === "film" && d.g > 0.9 ? only([0, 0, 1, 1, 1, 2, 3, 4, 4][Math.min(8, Math.floor(d.g + 0.08))]) : ALL);
     if (moved || now < busy || d.power < 3) { scene.render(dt); if (ran) tune(raw); ran = true; } else ran = false;
   }

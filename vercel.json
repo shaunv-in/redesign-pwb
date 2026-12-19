@@ -9,7 +9,15 @@
       "destination": "/home/index.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/WAA",
+      "destination": "/WAA/index.html"
+    },
+    {
+      "source": "/WAA/",
+      "destination": "/WAA/index.html"
+    },
+    {
+      "source": "/((?!WAA/|bay-door/).*)",
       "destination": "/index.html"
     }
   ],
@@ -47,6 +55,46 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/WAA/(.*)\\.([0-9a-f]{8})\\.(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/WAA/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/WAA/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/bay-door/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

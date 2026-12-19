@@ -38,14 +38,16 @@ const FRONT = { wash: [[1.06, 3.6], [1.80, -3.0]], pol: [[2.30, 3.2], [2.76, 1.1
 const ROW = [[3.44, 0], [3.52, 1], [3.585, 1], [3.665, 2], [3.725, 2], [3.80, 3]];
 
 export function createDirector(scene, { reduced }) {
-  const st = scene.st, q = (s) => [...document.querySelectorAll(s)], beats = q("[data-beat]").map((el) => ({ el, id: el.dataset.beat })), film = beats.filter((b) => !["price", "out"].includes(b.id)), price = beats.find((b) => b.id === "price"), out = beats.find((b) => b.id === "out");
+  const st = scene.st, q = (s) => [...document.querySelectorAll(s)], beats = q("[data-beat]").map((el) => ({ el, id: el.dataset.beat, copy: el.querySelector(".copy"), o: 1 })), film = beats.filter((b) => !["price", "out"].includes(b.id)), price = beats.find((b) => b.id === "price"), out = beats.find((b) => b.id === "out");
   const d = { g: 0, mode: "film", tall: false, vlt: 0.35, wrap: { from: WRAPS.at(-1), to: WRAPS[0], t: 0, live: false }, desk: 0, yaw: 0.95, yawTo: 0.95, sel: null, anim: {}, visible: true, washed: false, hasWiped: false, px: 0, py: 0, tx: 0, ty: 0, light: all(0), power: 0 };
   let G = 0, outT = 0, vh = innerHeight, vw = innerWidth;
 
   d.measure = () => { vh = innerHeight; vw = innerWidth; d.tall = vw < 900 && vw < vh * 1.15; for (const b of beats) { const r = b.el.getBoundingClientRect(); b.top = r.top + scrollY; b.h = r.height; } const desk = document.querySelector(".desk"); d.desk = d.tall ? 0 : desk.getBoundingClientRect().width / vw; };
   d.scroll = () => {
     const y = scrollY, last = film.at(-1);
-    if (y < last.top + last.h) { d.mode = "film"; d.visible = true; let i = film.findIndex((b) => y < b.top + b.h); if (i < 0) i = film.length - 1; G = i + clamp((y - film[i].top) / film[i].h); }
+    if (y < last.top + last.h) { d.mode = "film"; d.visible = true; let i = film.findIndex((b) => y < b.top + b.h); if (i < 0) i = film.length - 1; G = i + clamp((y - film[i].top) / film[i].h);
+      // text fades while its pane scrolls away, so it never has to compete with the lights above it
+      for (const b of film) if (b.copy) { const o = Math.round(clamp(1 - (y - (b.top + b.h - vh)) / (vh * 0.42)) * 50) / 50; if (o !== b.o) { b.o = o; b.copy.style.opacity = o; } } }
     else if (y + vh > price.top && y < price.top + price.h) { d.mode = "price"; d.visible = true; }
     else if (y + vh > out.top) { d.mode = "out"; d.visible = true; outT = clamp((y + vh - out.top) / out.h); }
     else d.visible = false;
