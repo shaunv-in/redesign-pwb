@@ -9,9 +9,9 @@ import { ArrowUpRight, Globe, Smartphone } from "lucide-react";
 import { useMounted } from "@/hooks/useMounted";
 
 const screens = [
-  { src: "/work/tucked/bills.webp", alt: "Tucked bills screen with upcoming bills and paydays" },
-  { src: "/work/tucked/home.webp", alt: "Tucked home screen showing money left this month" },
-  { src: "/work/tucked/rewards.webp", alt: "Tucked rewards screen with budgeting streaks and badges" },
+  { src: "/work/tucked/bills-v2.webp", alt: "Tucked bills screen with upcoming bills and paydays" },
+  { src: "/work/tucked/home-v2.webp", alt: "Tucked home screen showing money left this month" },
+  { src: "/work/tucked/rewards-v2.webp", alt: "Tucked rewards screen with budgeting streaks and badges" },
 ];
 
 export default function TuckedFeature() {
