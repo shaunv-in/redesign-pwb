@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found | Shaun Vincent</title>
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#F4F4F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)" />
+    <!-- Served by Vercel with a real 404 status for any address that isn't a
+         page or a file (see vercel.json). Same theme bootstrap as index.html so
+         a visitor who picked a theme on the home page keeps it here. -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        var t = null;
+        try { t = localStorage.getItem("pf-theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        d.setAttribute("data-theme", t);
+      })();
+    </script>
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <style>
+      :root {
+        --paper: #F4F4F1; --ink: #17140F; --ink-soft: #5F584A; --line: #DCDBD4;
+        --pen: #2A46D9; --on-pen: #F7F7F4; --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      :root[data-theme="dark"] {
+        --paper: #0E0F11; --ink: #EDECE6; --ink-soft: #A9A79D; --line: #26272C;
+        --pen: #8A9CFF; --on-pen: #0E0F11; color-scheme: dark;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { height: 100%; }
+      body {
+        background: var(--paper); color: var(--ink);
+        font: 400 1rem/1.6 "Hanken Grotesk", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        display: grid; grid-template-rows: 1fr auto; min-height: 100svh;
+      }
+      main { padding: clamp(2rem, 8vw, 6rem) clamp(1.5rem, 6vw, 4rem); max-width: 1200px; width: 100%; margin: 0 auto; align-self: center; }
+      .status {
+        display: flex; align-items: center; gap: 0.6rem; margin-bottom: 2rem;
+        font-size: 0.78rem; letter-spacing: 0.04em; color: var(--ink-soft);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pen); }
+      h1 {
+        font-family: "Fraunces", Georgia, serif; font-weight: 500;
+        font-size: clamp(2.6rem, 8vw, 6rem); line-height: 0.98; letter-spacing: -0.035em;
+        max-width: 12ch; margin-bottom: 1.75rem;
+      }
+      h1 em { font-style: italic; color: var(--pen); }
+      p { color: var(--ink-soft); max-width: 46ch; font-size: 1.05rem; }
+      .acts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+      .btn, .ghost {
+        display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.25rem;
+        border-radius: 999px; font-weight: 600; font-size: 0.95rem; text-decoration: none;
+        border: 1px solid var(--ink); transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+      }
+      .btn { background: var(--ink); color: var(--paper); }
+      .btn:hover { background: var(--pen); border-color: var(--pen); color: var(--on-pen); }
+      .ghost { color: var(--ink); border-color: var(--line); }
+      .ghost:hover { border-color: var(--ink); }
+      .btn:focus-visible, .ghost:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+      footer { padding: 1.25rem clamp(1.5rem, 6vw, 4rem); border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--ink-soft); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+      footer a { color: inherit; text-decoration: none; }
+      footer a:hover { color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="status">404</div>
+      <h1>That page isn't <em>here.</em></h1>
+      <p>It may have moved, or the address has a typo. The whole portfolio is one page, so everything is a short scroll away.</p>
+      <div class="acts">
+        <a class="btn" href="/">Go to the home page</a>
+        <a class="ghost" href="/#work">See the work</a>
+        <a class="ghost" href="mailto:shaun@shaunvincent.net">Email Shaun</a>
+      </div>
+    </main>
+    <footer>
+      <span>Shaun Vincent, UI/UX &amp; visual designer, Winnipeg</span>
+      <a href="/">shaunvincent.net</a>
+    </footer>
+  </body>
+</html>

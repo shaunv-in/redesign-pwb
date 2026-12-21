@@ -1032,6 +1032,8 @@ button:not(:disabled), [role="button"]:not([aria-disabled="true"]), a[href] { cu
   white-space: nowrap;
 }
 .pf-status-pill.is-live { color: var(--tk-green); background: rgba(61, 213, 152, 0.12); }
+a.pf-status-pill { text-decoration: none; transition: background 0.3s var(--pf-ease); }
+a.pf-status-pill:hover { background: rgba(61, 213, 152, 0.24); }
 .pf-status-pill.is-soon { color: var(--tk-ink); background: rgba(247, 245, 239, 0.1); }
 .pf-feature-status li + li { padding-top: 0.6rem; border-top: 1px solid var(--tk-line); }
 .pf-feature-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }

@@ -1,20 +1,20 @@
 /* ==========================================================================
    CONTACT — two-column: headline + links, and a validated inline form that
    hands off to the visitor's email app (mailto), which the copy says plainly.
+   Address, profiles and copy come from src/content/profile.ts.
    ========================================================================== */
 
 import { useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import Eyebrow from "@/components/Eyebrow";
 import { useReveal } from "@/hooks/useReveal";
+import { CONTACT, PERSON, PROFILES } from "@/content/profile";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const links = [
-  { label: "shaun@shaunvincent.net", href: "mailto:shaun@shaunvincent.net" },
-  { label: "@shaunvnzt on Dribbble", href: "https://dribbble.com/shaunvnzt" },
-  { label: "@shaunvnzt on Behance", href: "https://www.behance.net/shaunvnzt" },
-  { label: "Shaun Vincent on LinkedIn", href: "https://www.linkedin.com/in/shaunvnzt/" },
+  { label: PERSON.email, href: `mailto:${PERSON.email}`, me: false },
+  ...PROFILES.map((p) => ({ label: `${p.handle} on ${p.label}`, href: p.href, me: true })),
 ];
 
 export default function ContactSection() {
@@ -47,7 +47,7 @@ export default function ContactSection() {
     const body = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\nProject Type: ${formData.projectType}\n\nMessage:\n${formData.message}`
     );
-    window.location.href = `mailto:shaun@shaunvincent.net?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${PERSON.email}?subject=${subject}&body=${body}`;
     setTimeout(() => {
       setSubmitting(false);
       setSubmitted(true);
@@ -61,13 +61,13 @@ export default function ContactSection() {
           {/* Left: Copy */}
           <div>
             <div className="fade-up" style={{ marginBottom: "2rem" }}>
-              <Eyebrow>let's work together</Eyebrow>
+              <Eyebrow>{CONTACT.eyebrow}</Eyebrow>
             </div>
             <h2 className="pf-h2 fade-up" style={{ marginBottom: "1.5rem" }}>
-              Have a project in mind?
+              {CONTACT.heading}
             </h2>
             <p className="pf-lede fade-up" style={{ maxWidth: "38ch" }}>
-              I'd love to hear about it. Send a few details and I'll get back to you within 24 hours.
+              {CONTACT.lede}
             </p>
 
             <div className="pf-contact-links fade-up">
@@ -78,7 +78,7 @@ export default function ContactSection() {
                     key={link.label}
                     href={link.href}
                     target={external ? "_blank" : undefined}
-                    rel={external ? "noopener noreferrer" : undefined}
+                    rel={external ? (link.me ? "me noopener noreferrer" : "noopener noreferrer") : undefined}
                   >
                     <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
                     {link.label}
@@ -160,11 +160,11 @@ export default function ContactSection() {
                       <option value="" disabled>
                         Select project type
                       </option>
-                      <option value="UI/UX Design">UI/UX Design</option>
-                      <option value="Branding">Branding</option>
-                      <option value="Marketing Creative">Marketing Creative</option>
-                      <option value="Web Design">Web Design</option>
-                      <option value="Other">Other</option>
+                      {CONTACT.projectTypes.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
+                        </option>
+                      ))}
                     </select>
                     <ChevronDown size={18} strokeWidth={1.75} aria-hidden="true" />
                   </div>

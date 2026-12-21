@@ -1,21 +1,44 @@
 # Shaun Vincent
 
-> UI/UX and visual designer based in Winnipeg, Canada. Personal portfolio site covering services, selected work, professional background, and contact.
+> UI/UX and visual designer in Winnipeg, Canada, with 5+ years across product design, branding, and marketing. Founder of Tucked, the free, private budget app. Marketing Manager at Paragon Living. Open to select freelance work in UI/UX design, branding, marketing creative, and web development and automation.
 
-Shaun Vincent is a UI/UX designer and marketing creative, currently Marketing Manager at Paragon Living, co-owner of Side Lane Studio, and founder of Tucked (https://tucked.ca), a free, private budget app made in Canada. The Tucked web app is live; a native iPhone app is coming soon. Open to select freelance work in UI/UX design, branding, marketing creative, and web development/automation.
+Shaun Vincent is a UI/UX and visual designer and marketing creative based in Winnipeg, Manitoba, Canada, with 5+ years across product design, branding, marketing, and sales. Shaun is Marketing Manager at Paragon Living, co-owner of Side Lane Studio, and the founder of Tucked, a free, private budget app made in Canada that is live on the web and on the App Store for iPhone. Shaun holds a B.A. in Economics with a minor in Computer Science from the University of Manitoba and is open to select freelance work in UI/UX design, branding, marketing creative, and web development and automation.
 
-## Pages
+Facts at a glance:
 
-- [Home](https://shaunvincent.net/): Overview, selected work (led by Tucked), experience, services, and a contact form.
+- Location: Winnipeg, Manitoba, Canada (Central Time). Works with clients across Canada and globally.
+- Current roles: Founder of Tucked; Marketing Manager at Paragon Living (July 2026 to current); Co-Owner of Side Lane Studio.
+- Services: UI/UX & Product Design; Branding & Visual Design; Marketing & Ad Creative; Web Development & Automation.
+- Education: B.A. Economics, Minor in Computer Science, University of Manitoba.
+- Contact: shaun@shaunvincent.net. Replies within 24 hours.
+- Handle: shaunvnzt on Dribbble, Behance and LinkedIn. The headline on the site reads "Design that converts." and rotates through converts, performs, connects, sells.
+
+## Site
+
+- [Home](https://shaunvincent.net/): One page: selected work led by Tucked, about and experience, services, by the numbers, and a contact form.
+- [Full text for AI assistants](https://shaunvincent.net/llms-full.txt): Everything on the site as plain Markdown, with a FAQ.
+
+## Work
+
+- [Tucked](https://tucked.ca): The calm, private budget app. See what's left this month, which bills and paydays are coming, and how your savings are tracking. Free, no ads, made in Canada. Founded by Shaun; the web app is live and the iPhone app is on the App Store.
+- [Tucked for iPhone](https://apps.apple.com/ca/app/tucked-budget-money-tracker/id6819961015): "Tucked: Budget & Money Tracker", free on the App Store, iOS 17 or later.
+- [Dribbble](https://dribbble.com/shaunvnzt): Design shots. 18 published, from apps and dashboards to branding.
+- [Behance](https://www.behance.net/shaunvnzt): Case studies.
 
 ## Profiles
 
-- [Dribbble](https://dribbble.com/shaunvnzt): Design shot portfolio.
-- [Behance](https://www.behance.net/shaunvnzt): Case study portfolio.
-- [LinkedIn](https://www.linkedin.com/in/shaunvnzt/): Professional profile.
-- [Tucked](https://tucked.ca): Free, private budget app founded by Shaun. Web app live, iPhone app coming soon.
-- [Side Lane Studio](https://www.sidelanestudio.com/): Creative studio co-owned by Shaun.
+- [LinkedIn](https://www.linkedin.com/in/shaunvnzt/): Professional profile and experience.
+- [Dribbble](https://dribbble.com/shaunvnzt): @shaunvnzt
+- [Behance](https://www.behance.net/shaunvnzt): @shaunvnzt
 
-## Contact
+## Companies
 
-- Email: shaun@shaunvincent.net
+- [Paragon Living](https://www.paragonliving.com/): Marketing Manager, July 2026 to current. Digital campaigns, content strategy, market research, and resident engagement across a portfolio of multifamily residential communities.
+- [Sunrex Management Ltd.](https://www.sunrex.ca/): Leasing & Marketing Manager, June 2024 to June 2026. Digital ad campaigns, social content, lease renewal systems, property showings, and resident communications across a residential portfolio.
+- [Side Lane Studio](https://www.sidelanestudio.com/): Co-Owner, ongoing. Full-service creative studio offering UI/UX design, branding, and digital marketing for businesses across Canada and globally.
+- [SM Automotive Solutions](https://share.google/aArLZnINm87C5lpRH): Sales Representative, ongoing. Automotive sales and client relations, driving revenue through consultative selling and customer service excellence.
+
+## Optional
+
+- [Tucked's own llms.txt](https://tucked.ca/llms.txt): Features, pricing, pages and policies of the app.
+- [Sitemap](https://shaunvincent.net/sitemap.xml)

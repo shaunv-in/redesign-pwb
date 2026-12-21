@@ -3,19 +3,12 @@
    Stats count up once when the band scrolls into view; the quote inks in
    word by word, driven by scroll position (CSS view timeline, see
    .pf-quote-word). Both are static under reduced motion or without support.
+   Numbers and the quote come from src/content/profile.ts.
    ========================================================================== */
 
 import { useEffect, useRef } from "react";
 import { useReveal } from "@/hooks/useReveal";
-
-const stats = [
-  { value: "5+", label: "Years across design, marketing, and sales" },
-  { value: "18+", label: "Dribbble shots published" },
-  { value: "1", label: "Product in market: Tucked, live on the web" },
-  { value: "B.A.", label: "Economics, University of Manitoba" },
-];
-
-const QUOTE = "Every pixel has a purpose. Design that doesn’t just look good. It performs.";
+import { QUOTE, STATS } from "@/content/profile";
 
 /** Counts the numeric part of `value` up from 0 the first time it's in view.
     The prerendered/initial text is the final value, so nothing is lost
@@ -76,7 +69,7 @@ export default function CredibilitySection() {
     >
       <div className="container">
         <div className="pf-cred-grid">
-          {stats.map((stat) => (
+          {STATS.map((stat) => (
             <div key={stat.label} className="fade-up">
               <CountUp value={stat.value} />
               <div className="pf-stat-label">{stat.label}</div>

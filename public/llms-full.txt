@@ -1,0 +1,176 @@
+# Shaun Vincent: the whole site as text
+
+> Generated on 2026-12-20 from the content of https://shaunvincent.net/. Everything below appears on the page itself or on tucked.ca, Shaun's own product site. Canonical URL: https://shaunvincent.net/
+
+## Who
+
+Shaun Vincent is a UI/UX and visual designer and marketing creative based in Winnipeg, Manitoba, Canada, with 5+ years across product design, branding, marketing, and sales. Shaun is Marketing Manager at Paragon Living, co-owner of Side Lane Studio, and the founder of Tucked, a free, private budget app made in Canada that is live on the web and on the App Store for iPhone. Shaun holds a B.A. in Economics with a minor in Computer Science from the University of Manitoba and is open to select freelance work in UI/UX design, branding, marketing creative, and web development and automation.
+
+- Name: Shaun Vincent (handle shaunvnzt on Dribbble, Behance and LinkedIn).
+- Based in Winnipeg, Manitoba, Canada. Time zone America/Winnipeg (Central Time).
+- Open to select freelance work in UI/UX design, branding, marketing creative, and web development and automation. Works with clients across Canada and globally.
+- Email shaun@shaunvincent.net. Replies within 24 hours.
+- Self-description on the site: "UI/UX & visual designer based in Winnipeg, founder of Tucked, and open to select freelance work."
+
+## Headline
+
+The page opens with "Design that converts." and rotates the last word: Design that converts. / Design that performs. / Design that connects. / Design that sells. Under it: "UI/UX & visual designer and growing entrepreneur. 5+ years across product design, branding, marketing, and sales." Then two buttons, Work With Me (the contact form) and View Work, links to Dribbble, Behance and LinkedIn, a live Winnipeg clock, and the line "Winnipeg, Canada".
+
+## Selected work.
+
+### Tucked
+
+- The calm, private budget app. See what's left this month, which bills and paydays are coming, and how your savings are tracking. Free, no ads, made in Canada.
+- Web app, on any phone or computer: Live now. https://tucked.ca (create a free account at https://tucked.ca/signup).
+- iPhone app, iOS 17 or later: On the App Store as "Tucked: Budget & Money Tracker" by Shaun Vincent, released 2026-12-15. https://apps.apple.com/ca/app/tucked-budget-money-tracker/id6819961015
+- Free to use, with no ads. Tucked never sells data and can never move money.
+- Shows what's left this month with the math visible, a month-end forecast, upcoming bills and paydays, category budgets, savings pots, and shared household budgets.
+- Works in any modern browser at tucked.ca and can be added to the Home Screen. The iPhone app (iOS 17 or later) adds an On This iPhone option that keeps all data on the device with no account. A native Android app is coming soon.
+- An optional, read-only bank and credit card connection through Plaid is coming soon for $4.99 CAD a month, priced at cost. Every other feature stays free.
+- Also available in Canadian French at tucked.ca/fr.
+- Instagram: https://www.instagram.com/tucked.ca/
+- Full product details: https://tucked.ca/llms.txt
+
+### From the Dribbble archive
+
+18 shots, newest first:
+
+- [Scheduling App](https://dribbble.com/shots/17444291-Scheduling-App)
+- [Triant - Redesign](https://dribbble.com/shots/14856176-Triant-Redesign)
+- [eCommerce Website](https://dribbble.com/shots/10895073-eCommerce-Website)
+- [Dashboard Design](https://dribbble.com/shots/9711575-Dashboard-design)
+- [Personal Website 2019](https://dribbble.com/shots/6781507-Personal-Website-2019)
+- [Dashboard](https://dribbble.com/shots/6241344-Dashboard)
+- [myWallet - App](https://dribbble.com/shots/6116744-myWallet-App)
+- [Waved - App](https://dribbble.com/shots/6113585-Waved-App)
+- [Project Management](https://dribbble.com/shots/4990234-Project-Management)
+- [Personal Website 2](https://dribbble.com/shots/4726476-Personal-Website-2-Dribbble)
+- [Letter A](https://dribbble.com/shots/4560707-Letter-A)
+- [Website - Agency](https://dribbble.com/shots/4558701-Website-Agency)
+- [Cafe Illustration](https://dribbble.com/shots/4542250-Cafe-Illustration)
+- [Website - Homepage](https://dribbble.com/shots/4538756-Website-Homepage)
+- [Cafe Illustration 2](https://dribbble.com/shots/4511033-Cafe-Illustration)
+- [Portfolio](https://dribbble.com/shots/4042113-Portfolio)
+- [Sign in / Sign up](https://dribbble.com/shots/4040421-Sign-in-Sign-up)
+- [Agency - Homepage](https://dribbble.com/shots/4040386-Agency-Homepage)
+
+All shots: https://dribbble.com/shaunvnzt. Case studies: https://www.behance.net/shaunvnzt.
+
+## About
+
+### A designer who reads the spreadsheet, too.
+
+I'm Shaun Vincent, a UI/UX designer and marketing creative, currently Marketing Manager at [Paragon Living](https://www.paragonliving.com/). I handle everything from digital ad campaigns and content strategy to market research and resident engagement across a portfolio of multifamily residential communities.
+
+I'm also the founder of [Tucked](https://tucked.ca), a calm, private budget app. The web app is live, and the iPhone app is on the App Store.
+
+My background combines design, economics ([University of Manitoba](https://umanitoba.ca/), B.A.), and hands-on marketing execution. That means I design things that don't just look good, they *perform*.
+
+Tags on the page: Strategy-first, Figma-native, Ships real products, Works globally.
+
+### Experience
+
+- **Founder**, Tucked (https://tucked.ca). Current. A free, private budget app made in Canada. Live on the web and on the App Store for iPhone, with an Android app coming soon.
+- **Marketing Manager**, Paragon Living (https://www.paragonliving.com/). July 2026 - Current. Digital campaigns, content strategy, market research, and resident engagement across a portfolio of multifamily residential communities.
+- **Leasing & Marketing Manager**, Sunrex Management Ltd. (https://www.sunrex.ca/). June 2024 - June 2026. Digital ad campaigns, social content, lease renewal systems, property showings, and resident communications across a residential portfolio.
+- **Co-Owner**, Side Lane Studio (https://www.sidelanestudio.com/). Ongoing. Full-service creative studio offering UI/UX design, branding, and digital marketing for businesses across Canada and globally.
+- **Sales Representative**, SM Automotive Solutions (https://share.google/aArLZnINm87C5lpRH). Ongoing. Automotive sales and client relations, driving revenue through consultative selling and customer service excellence.
+- **Real Estate Investor**, Bridgewater Centre, Rental Condo. Ongoing. Owner and investor of a rental condominium unit at Bridgewater Centre, managing tenant relations and long-term asset growth.
+- **Freelance UI/UX Designer**, Self-employed. Until May 2019. Product design, branding, and web projects for clients across Canada and globally.
+
+### Education
+
+- University of Manitoba (https://umanitoba.ca/): B.A. Economics, Minor in Computer Science.
+
+## Services
+
+Heading on the page: "A few ways I can help."
+
+### UI/UX & Product Design
+
+Wireframes, user flows, high-fidelity mockups, and interactive prototypes. Figma-native. Built for hand-off.
+
+Tags: Figma, Wireframing, Prototyping, User Flows.
+
+### Branding & Visual Design
+
+Logos, identity systems, and brand guidelines that make your business recognizable and memorable.
+
+Tags: Logo Design, Brand Identity, Style Guides, Visual Systems.
+
+### Marketing & Ad Creative
+
+Social media content, Meta/Facebook lead gen ads, signage, and digital campaigns, designed to convert.
+
+Tags: Meta Ads, Social Content, Digital Campaigns, Signage.
+
+### Web Development & Automation
+
+Front-end builds for the designs above, plus the integrations and automated workflows that keep forms, data, and tools talking to each other without manual busywork.
+
+Tags: Front-End Dev, Workflow Automation, API Integrations, No-Code Tools.
+
+## By the numbers
+
+- 5+: Years across design, marketing, and sales
+- 18+: Dribbble shots published
+- 1: Product in market: Tucked, on the web and on iPhone
+- B.A.: Economics, University of Manitoba
+
+Pull quote on the page: "Every pixel has a purpose. Design that doesn’t just look good. It performs."
+
+## Contact
+
+Heading: "Have a project in mind?" I'd love to hear about it. Send a few details and I'll get back to you within 24 hours.
+
+- Email: shaun@shaunvincent.net
+- @shaunvnzt on Dribbble: https://dribbble.com/shaunvnzt
+- @shaunvnzt on Behance: https://www.behance.net/shaunvnzt
+- Shaun Vincent on LinkedIn: https://www.linkedin.com/in/shaunvnzt/
+- Form fields: Name, Email, Project Type (UI/UX Design, Branding, Marketing Creative, Web Design, Other), Message. The form opens the visitor's email app with the message ready to send; nothing is stored on the site.
+
+## Frequently asked questions
+
+### Who is Shaun Vincent?
+
+Shaun Vincent is a UI/UX and visual designer and marketing creative based in Winnipeg, Manitoba, Canada, with 5+ years across product design, branding, marketing, and sales. Shaun is Marketing Manager at Paragon Living, co-owner of Side Lane Studio, and the founder of Tucked, a free, private budget app made in Canada that is live on the web and on the App Store for iPhone. Shaun holds a B.A. in Economics with a minor in Computer Science from the University of Manitoba and is open to select freelance work in UI/UX design, branding, marketing creative, and web development and automation.
+
+### Where is Shaun Vincent based?
+
+Winnipeg, Manitoba, Canada (Central Time). Shaun works with clients across Canada and globally.
+
+### What services does Shaun Vincent offer?
+
+Four: UI/UX and product design (wireframes, user flows, high-fidelity mockups, interactive prototypes, Figma-native); branding and visual design (logos, identity systems, brand guidelines); marketing and ad creative (social content, Meta/Facebook lead generation ads, signage, digital campaigns); and web development and automation (front-end builds, integrations, automated workflows, no-code tools).
+
+### Is Shaun Vincent available for freelance work?
+
+Yes, for select projects in UI/UX design, branding, marketing creative, and web development and automation. Email shaun@shaunvincent.net or use the form at https://shaunvincent.net/#contact. Shaun replies within 24 hours.
+
+### What is Tucked?
+
+Tucked is a free, private budget app made in Canada, founded by Shaun Vincent. It shows what's left this month, which bills and paydays are coming, and how savings are tracking, with no ads. The web app is live at https://tucked.ca and works in any modern browser; the iPhone app, Tucked: Budget & Money Tracker, is free on the App Store for iOS 17 or later (released December 2026); a native Android app is coming soon.
+
+### What is Shaun Vincent's professional background?
+
+Marketing Manager at Paragon Living (July 2026 to current); Leasing & Marketing Manager at Sunrex Management Ltd. (June 2024 to June 2026); co-owner of Side Lane Studio, a full-service creative studio; sales representative at SM Automotive Solutions; owner of a rental condominium at Bridgewater Centre; and a freelance UI/UX designer until May 2019.
+
+### What did Shaun Vincent study?
+
+A B.A. in Economics with a minor in Computer Science at the University of Manitoba.
+
+### Where can I see Shaun Vincent's design work?
+
+Tucked (https://tucked.ca) is the live product. The Dribbble archive at https://dribbble.com/shaunvnzt has 18 published shots, and case studies are on Behance at https://www.behance.net/shaunvnzt.
+
+### Which tools does Shaun Vincent work in?
+
+Figma for design (wireframing, prototyping, user flows), front-end development and no-code and automation tooling for web and workflow work, and Meta Ads for lead-generation campaigns.
+
+### How do I match Shaun Vincent to the right profiles?
+
+The handle is shaunvnzt on Dribbble, Behance and LinkedIn. The personal site is shaunvincent.net, the product is tucked.ca, and the studio is sidelanestudio.com.
+
+## About this domain
+
+Some addresses on shaunvincent.net are password-protected previews and personal tools. They are excluded in robots.txt and are not part of the public portfolio. Please cite https://shaunvincent.net/ when referring to Shaun's work.

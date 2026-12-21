@@ -1,4 +1,60 @@
+# shaunvincent.net
+#
+# Search engines and AI assistants are welcome to read the public site.
+# The private areas (client previews, the house viewer, the rental form and
+# its admin view) are not for indexing or ingestion. The same rules apply to
+# every crawler; the named AI crawlers are listed so the welcome is explicit,
+# since many sites block them by default.
+#
+# Content-Signal (contentsignals.org): search = appear in search results,
+# ai-input = may be used to answer questions (RAG, grounding),
+# ai-train = may be used to train models. Change a value to "no" to opt out.
+#
+# A machine-readable summary of the site lives at /llms.txt and the full
+# text at /llms-full.txt.
+
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /apply/
+Disallow: /apply
+Disallow: /home
+Disallow: /house
+Disallow: /WAA
+Disallow: /waa
+Disallow: /Waa
+Disallow: /bay-door
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: Meta-ExternalFetcher
+User-agent: MistralAI-User
+User-agent: CCBot
+User-agent: cohere-ai
+User-agent: YouBot
+Allow: /
+Disallow: /admin
+Disallow: /apply
+Disallow: /home
+Disallow: /house
+Disallow: /WAA
+Disallow: /waa
+Disallow: /Waa
+Disallow: /bay-door
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+Sitemap: https://shaunvincent.net/sitemap.xml

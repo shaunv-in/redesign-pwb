@@ -1,26 +1,26 @@
 /* ==========================================================================
    FOOTER — brand + tagline, site nav, and connect links in three columns,
    with a bottom bar for copyright and a back-to-top affordance.
+   Links and the blurb come from src/content/profile.ts.
    ========================================================================== */
 
 import { ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
 import { navLinks } from "@/components/Navbar";
+import { PERSON, PROFILES, STUDIO, TUCKED } from "@/content/profile";
 
 const connectLinks = [
-  { label: "Tucked", href: "https://tucked.ca" },
-  { label: "Dribbble", href: "https://dribbble.com/shaunvnzt" },
-  { label: "Behance", href: "https://www.behance.net/shaunvnzt" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/shaunvnzt/" },
-  { label: "Side Lane Studio", href: "https://www.sidelanestudio.com/" },
+  { label: TUCKED.name, href: TUCKED.url, me: false },
+  ...PROFILES.map(({ label, href }) => ({ label, href, me: true })),
+  { label: STUDIO.name, href: STUDIO.url, me: false },
 ];
 
-function FooterLink({ label, href }: { label: string; href: string }) {
+function FooterLink({ label, href, me = false }: { label: string; href: string; me?: boolean }) {
   const external = href.startsWith("http");
   return (
     <a
       href={href}
       target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
+      rel={external ? (me ? "me noopener noreferrer" : "noopener noreferrer") : undefined}
       className="pf-footer-link"
     >
       {label}
@@ -42,13 +42,11 @@ export default function Footer() {
         <div className="pf-footer-grid">
           <div>
             <a href="#hero" className="pf-wordmark" style={{ color: "#F4F4F1", textDecoration: "none" }}>
-              Shaun Vincent
+              {PERSON.name}
             </a>
-            <p className="pf-footer-blurb">
-              UI/UX & visual designer based in Winnipeg, founder of Tucked, and open to select freelance work.
-            </p>
-            <a href="mailto:shaun@shaunvincent.net" className="pf-footer-hello">
-              shaun@shaunvincent.net <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+            <p className="pf-footer-blurb">{PERSON.blurb}</p>
+            <a href={`mailto:${PERSON.email}`} className="pf-footer-hello">
+              {PERSON.email} <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
             </a>
           </div>
 
@@ -72,7 +70,7 @@ export default function Footer() {
         </div>
 
         <div className="pf-footer-bar">
-          <span>© {year} Shaun Vincent</span>
+          <span>© {year} {PERSON.name}</span>
           <button type="button" onClick={backToTop} className="pf-footer-top">
             Back to top <ArrowUp size={14} strokeWidth={1.75} aria-hidden="true" />
           </button>

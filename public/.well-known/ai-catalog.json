@@ -1,5 +1,6 @@
 {
   "specVersion": "1.0",
+  "host": "shaunvincent.net",
   "entries": [
     {
       "identifier": "urn:air:shaunvincent.net:portfolio:shaun-vincent-profile",
@@ -7,13 +8,38 @@
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://shaunvincent.net/llms.txt",
       "description": "Markdown summary of Shaun Vincent, a Winnipeg-based UI/UX and visual designer and founder of Tucked: services, selected work, experience, profiles, and how to get in touch.",
-      "tags": ["portfolio", "ui-ux-design", "branding", "marketing", "tucked"],
+      "tags": [
+        "portfolio",
+        "ui-ux-design",
+        "branding",
+        "marketing",
+        "tucked"
+      ],
       "representativeQueries": [
-        "who is Shaun Vincent and what does he design",
+        "who is Shaun Vincent and what kind of design work does Shaun do",
         "how do I hire Shaun Vincent for a UI/UX or branding project",
         "what is Tucked, the budget app Shaun Vincent founded"
       ],
-      "updatedAt": "2026-10-14T00:00:00Z"
+      "updatedAt": "2026-12-20T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:shaunvincent.net:portfolio:shaun-vincent-full-text",
+      "displayName": "Shaun Vincent: Full Site Text and FAQ",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://shaunvincent.net/llms-full.txt",
+      "description": "The whole of shaunvincent.net as plain Markdown: work, experience, services, contact details, and answers to common questions.",
+      "tags": [
+        "portfolio",
+        "faq",
+        "ui-ux-design",
+        "tucked"
+      ],
+      "representativeQueries": [
+        "is Shaun Vincent available for freelance design work",
+        "what is Shaun Vincent's background and education",
+        "where can I see Shaun Vincent's work"
+      ],
+      "updatedAt": "2026-12-20T00:00:00Z"
     }
   ]
 }
