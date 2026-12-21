@@ -353,7 +353,7 @@ const graph = {
       sameAs: [TUCKED.appStoreUrl],
       countryOfOrigin: { "@type": "Country", name: country },
       inLanguage: ["en", "fr-CA"],
-      screenshot: ["/work/tucked/home-v2.webp", "/work/tucked/bills-v2.webp", "/work/tucked/rewards-v2.webp"].map(url),
+      screenshot: TUCKED.screens.map((s) => ({ "@type": "ImageObject", url: url(s.src), caption: s.alt })),
     },
     {
       "@type": "WebSite",

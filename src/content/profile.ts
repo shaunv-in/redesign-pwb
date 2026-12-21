@@ -242,6 +242,14 @@ export const TUCKED = {
   ],
   /** Day the iPhone app appeared on the App Store. */
   iosReleased: "2026-12-15",
+  /** Real app screens on the Work card (public/work/tucked, from tucked.ca).
+      The ?v= tag is the cache key: /work is cached for 30 days, so bump it
+      whenever an image changes. The structured data uses these same URLs. */
+  screens: [
+    { src: "/work/tucked/bills-v2.webp?v=2", alt: "Tucked bills screen with upcoming bills and paydays" },
+    { src: "/work/tucked/home-v2.webp?v=2", alt: "Tucked home screen showing money left this month" },
+    { src: "/work/tucked/rewards-v2.webp?v=2", alt: "Tucked rewards screen with budgeting streaks and badges" },
+  ],
   /** Extra facts for the AI files, in step with tucked.ca. */
   facts: [
     "Free to use, with no ads. Tucked never sells data and can never move money.",

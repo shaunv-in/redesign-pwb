@@ -10,12 +10,7 @@ import { ArrowUpRight, Globe, Smartphone } from "lucide-react";
 import { useMounted } from "@/hooks/useMounted";
 import { TUCKED } from "@/content/profile";
 
-// The ?v= tag is the cache key. /work is cached for 30 days, so bump it whenever an image changes.
-const screens = [
-  { src: "/work/tucked/bills-v2.webp?v=2", alt: "Tucked bills screen with upcoming bills and paydays" },
-  { src: "/work/tucked/home-v2.webp?v=2", alt: "Tucked home screen showing money left this month" },
-  { src: "/work/tucked/rewards-v2.webp?v=2", alt: "Tucked rewards screen with budgeting streaks and badges" },
-];
+const screens = TUCKED.screens;
 
 export default function TuckedFeature() {
   const mounted = useMounted();
